@@ -1,9 +1,10 @@
 /**
-- Motor Principal da Vitrine: Carregamento, Filtros Combinados, Galeria e Paginação
+ * Motor Principal da Vitrine: Carregamento, Filtros Combinados, Galeria, Paginação e Lightbox
  */
 document.addEventListener("DOMContentLoaded", () => {
   initVitrine();
   initAdminModalVitrine();
+  initLightbox();
 });
 
 const ITENS_POR_PAGINA = 20; // 4 colunas x 5 linhas
@@ -15,12 +16,16 @@ const CATEGORIAS_FIXAS = [
   "ROUPAS",
   "BRINQUEDO",
   "PESCA",
-  "CASA",
+  "SUPLEMENTO",
 ];
 
 let todosProdutos = [];
 let produtosFiltrados = [];
 let paginaAtual = 1;
+
+// Variáveis de controle do Lightbox
+let fotosAtuais = [];
+let indiceFotoAtual = 0;
 
 async function initVitrine() {
   atualizarSelectCategorias();
@@ -156,7 +161,7 @@ function renderizarProdutos() {
               <img src="${img3}" alt="Miniatura 3" onerror="this.src='${fallbackPlaceholder}'">
             </div>
           </div>
-          <div class="main-img-wrapper">
+          <div class="main-img-wrapper" title="Clique para ampliar">
             <img src="${img1}" alt="${prod.nome}" class="main-product-img" onerror="this.src='${fallbackPlaceholder}'">
           </div>
         </div>
@@ -184,11 +189,12 @@ function ativarInteracaoGaleria() {
     const mainImg = card.querySelector(".main-product-img");
     const thumbs = card.querySelectorAll(".thumb-item");
 
-    thumbs.forEach((thumb) => {
+    thumbs.forEach((thumb, index) => {
       const trocarImagem = () => {
         const novaSrc = thumb.getAttribute("data-img");
         if (mainImg && novaSrc) {
           mainImg.src = novaSrc;
+          mainImg.setAttribute("data-index-ativo", index);
         }
         thumbs.forEach((t) => t.classList.remove("active"));
         thumb.classList.add("active");
@@ -197,7 +203,113 @@ function ativarInteracaoGaleria() {
       thumb.addEventListener("mouseenter", trocarImagem);
       thumb.addEventListener("click", trocarImagem);
     });
+
+    // Clique na imagem principal para abrir o Lightbox com as 3 fotos reais do produto
+    if (mainImg) {
+      mainImg.style.cursor = "pointer";
+      mainImg.addEventListener("click", () => {
+        const listaFotos = Array.from(thumbs)
+          .map((t) => t.getAttribute("data-img"))
+          .filter(Boolean);
+
+        const indexAtivo = parseInt(
+          mainImg.getAttribute("data-index-ativo") || "0",
+          10,
+        );
+        abrirLightbox(
+          listaFotos.length > 0 ? listaFotos : [mainImg.src],
+          isNaN(indexAtivo) ? 0 : indexAtivo,
+        );
+      });
+    }
   });
+}
+
+// --- LÓGICA DO LIGHTBOX (MODAL DE ZOOM E NAVEGAÇÃO) ---
+function initLightbox() {
+  const modal = document.getElementById("modal-lightbox");
+  const btnFechar = document.getElementById("fechar-lightbox");
+  const btnAnt = document.getElementById("btn-lightbox-ant");
+  const btnProx = document.getElementById("btn-lightbox-prox");
+
+  if (!modal) return;
+
+  if (btnFechar) {
+    btnFechar.addEventListener("click", () => {
+      modal.classList.remove("open");
+      modal.style.display = "none";
+    });
+  }
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.remove("open");
+      modal.style.display = "none";
+    }
+  });
+
+  if (btnAnt) {
+    btnAnt.addEventListener("click", () => {
+      if (fotosAtuais.length === 0) return;
+      indiceFotoAtual =
+        indiceFotoAtual > 0 ? indiceFotoAtual - 1 : fotosAtuais.length - 1;
+      atualizarLightboxVisual();
+    });
+  }
+
+  if (btnProx) {
+    btnProx.addEventListener("click", () => {
+      if (fotosAtuais.length === 0) return;
+      indiceFotoAtual =
+        indiceFotoAtual < fotosAtuais.length - 1 ? indiceFotoAtual + 1 : 0;
+      atualizarLightboxVisual();
+    });
+  }
+}
+
+function abrirLightbox(listaDeFotos, indiceInicial = 0) {
+  fotosAtuais = listaDeFotos.filter((f) => f && f.trim() !== "");
+  if (fotosAtuais.length === 0) return;
+
+  indiceFotoAtual = indiceInicial;
+  const modal = document.getElementById("modal-lightbox");
+  if (modal) {
+    modal.style.display = "flex";
+    modal.classList.add("open");
+  }
+
+  atualizarLightboxVisual();
+}
+
+function atualizarLightboxVisual() {
+  const imgPrincipal = document.getElementById("lightbox-img-principal");
+  const contador = document.getElementById("lightbox-contador");
+  const containerMinis = document.getElementById("lightbox-minis");
+
+  if (!imgPrincipal) return;
+
+  imgPrincipal.src = fotosAtuais[indiceFotoAtual];
+  if (contador) {
+    contador.innerText = `${indiceFotoAtual + 1} / ${fotosAtuais.length}`;
+  }
+
+  if (containerMinis) {
+    containerMinis.innerHTML = "";
+    fotosAtuais.forEach((foto, idx) => {
+      const thumb = document.createElement("img");
+      thumb.src = foto;
+      thumb.className = `lightbox-mini-thumb ${idx === indiceFotoAtual ? "ativa" : ""}`;
+      thumb.style.cssText =
+        "width: 60px; height: 60px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 2px solid " +
+        (idx === indiceFotoAtual ? "#27ae60" : "transparent") +
+        "; transition: 0.2s;";
+      thumb.onclick = () => {
+        indiceFotoAtual = idx;
+        atualizarLightboxVisual();
+      };
+      containerMinis.appendChild(thumb);
+    });
+  }
 }
 
 function renderizarPaginacao() {

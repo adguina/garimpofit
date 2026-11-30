@@ -16,7 +16,7 @@ const CATEGORIAS_VALIDAS = [
   "ROUPAS",
   "BRINQUEDO",
   "PESCA",
-  "CASA",
+  "SUPLEMENTO",
 ];
 
 const API_BASE_URL = "http://localhost:5300";
@@ -56,7 +56,7 @@ function showToast(mensagem, tipo = "success") {
 async function initAdminSystem() {
   await carregarProdutosMemoria();
   popularSelectCategoriasAdmin();
-  renderizarTabelaBannersAdmin();
+  await renderizarTabelaBannersAdmin();
 
   const modalLogin = document.getElementById("modal-login");
   const dashboard = document.getElementById("admin-dashboard");
@@ -89,7 +89,7 @@ async function initAdminSystem() {
   const cardProdutos = document.getElementById("card-abrir-produtos");
   if (cardProdutos) {
     cardProdutos.addEventListener("click", () => {
-      if (modalProduto) modalProduto.classList.add("open");
+      if (modalproduto) modalproduto.classList.add("open");
       atualizarContadorProdutos();
       renderizarTabelaGerenciamento();
     });
@@ -318,10 +318,40 @@ async function initAdminSystem() {
         showToast(`Banner ${slot} salvo com sucesso!`, "success");
         formPublicidade.reset();
         document.getElementById("pub-slot").removeAttribute("disabled");
-        renderizarTabelaBannersAdmin();
+        await popularSelectBannersAdmin();
+        await renderizarTabelaBannersAdmin();
       } catch (err) {
         console.error(err);
         showToast("Erro ao salvar publicidade no servidor.", "error");
+      }
+    });
+  }
+
+  // Botão Sincronizar publicidade.json
+  const btnSyncPub = document.getElementById("btn-exportar-pub-json");
+  if (btnSyncPub) {
+    btnSyncPub.addEventListener("click", async () => {
+      try {
+        const res = await fetch("data/publicidade.json");
+        if (!res.ok) {
+          showToast("Nenhum banner para sincronizar.", "warning");
+          return;
+        }
+        const data = await res.json();
+        const blob = new Blob([JSON.stringify(data, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "publicidade.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Arquivo publicidade.json gerado para download!", "success");
+      } catch (e) {
+        showToast("Erro ao sincronizar publicidade.json", "error");
       }
     });
   }
@@ -439,68 +469,71 @@ window.excluirProdutoAdmin = async function (id) {
   }
 };
 
-// --- TABELA DE BANNERS (PUBLICIDADES) NO ADMIN ---
-async function renderizarTabelaBannersAdmin() {
-  let container = document.getElementById("tabela-banners-admin");
-  if (!container) return;
+// --- POPULAR SELECT DE BANNERS (MANTENDO TODOS OS DISPONÍVEIS) ---
+async function popularSelectBannersAdmin(slotSelecionadoParaEdicao = null) {
+  const selectPub = document.getElementById("pub-slot");
+  if (!selectPub) return;
 
-  container.innerHTML = `<p style="padding: 1rem; color: #64748b; text-align: center;">Carregando banners...</p>`;
+  let htmlOptions = "";
+  for (let i = 1; i <= 10; i++) {
+    const slotKey = `puimg${i}`;
+    htmlOptions += `<option value="${slotKey}">${slotKey} (Banner ${i})</option>`;
+  }
+
+  selectPub.innerHTML = htmlOptions;
+  if (slotSelecionadoParaEdicao) {
+    selectPub.value = slotSelecionadoParaEdicao;
+  }
+}
+
+// --- RENDERIZAR TABELA E LISTA DE BANNERS NO ADMIN ---
+async function renderizarTabelaBannersAdmin() {
+  await popularSelectBannersAdmin();
+
+  const listaContainer = document.getElementById("lista-publicidades-ativas");
+  if (!listaContainer) return;
+
+  listaContainer.innerHTML = `<li style="padding: 10px; color: #64748b; text-align: center;">Carregando banners...</li>`;
 
   try {
     const res = await fetch("data/publicidade.json");
     if (!res.ok) {
-      container.innerHTML = `<p style="padding: 1rem; color: #64748b; text-align: center;">Nenhum banner configurado ainda.</p>`;
+      listaContainer.innerHTML = `<li style="padding: 10px; color: #64748b; text-align: center;">Nenhum banner configurado ainda.</li>`;
       return;
     }
     const pubs = await res.json();
     if (pubs.length === 0) {
-      container.innerHTML = `<p style="padding: 1rem; color: #64748b; text-align: center;">Nenhum banner configurado ainda.</p>`;
+      listaContainer.innerHTML = `<li style="padding: 10px; color: #64748b; text-align: center;">Nenhum banner configurado ainda.</li>`;
       return;
     }
 
-    container.innerHTML = `
-      <div class="tabela-container">
-        <h3 style="font-size: 1rem; margin-bottom: 10px; color: #334155;">Banners Configurados (${pubs.length})</h3>
-        <table class="tabela-admin">
-          <thead>
-            <tr>
-              <th style="width: 70px; text-align: center;">Foto</th>
-              <th>Slot</th>
-              <th>Título / Descrição</th>
-              <th>Link</th>
-              <th style="text-align: center;">Ações</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${pubs
-              .map(
-                (p) => `
-              <tr>
-                <td style="text-align: center;">
-                  <img src="imgsistema/${p.slot}.${p.extensao || "webp"}" alt="${p.slot}" style="width: 50px; height: 30px; object-fit: cover; border-radius: 4px;" onerror="this.src='https://placehold.co/50x30?text=BANNER'">
-                </td>
-                <td style="font-weight: bold;">${p.slot}</td>
-                <td>${p.titulo || "Sem título"}</td>
-                <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><a href="${p.link}" target="_blank">${p.link || "-"}</a></td>
-                <td style="text-align: center;">
-                  <button type="button" onclick="carregarBannerParaEdicao('${p.slot}')" style="background: #3b82f6; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-right: 4px;">Editar</button>
-                  <button type="button" onclick="excluirBannerAdmin('${p.slot}')" style="background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">Excluir</button>
-                </td>
-              </tr>
-            `,
-              )
-              .join("")}
-          </tbody>
-        </table>
-      </div>
-    `;
+    listaContainer.innerHTML = pubs
+      .map(
+        (p) => `
+      <li style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #e2e8f0; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <img src="imgsistema/${p.slot}.${p.extensao || "webp"}" alt="${p.slot}" style="width: 50px; height: 30px; object-fit: cover; border-radius: 4px;" onerror="this.src='https://placehold.co/50x30?text=BANNER'">
+          <div>
+            <strong style="font-size: 0.85rem; color: #1e293b;">${p.slot}</strong> - <span style="font-size: 0.85rem; color: #64748b;">${p.titulo || "Sem título"}</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 6px;">
+          <button type="button" onclick="carregarBannerParaEdicao('${p.slot}')" style="background: #3b82f6; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.75rem;">Editar</button>
+          <button type="button" onclick="excluirBannerAdmin('${p.slot}')" style="background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.75rem;">Excluir</button>
+        </div>
+      </li>
+    `,
+      )
+      .join("");
   } catch (e) {
-    container.innerHTML = `<p style="padding: 1rem; color: #64748b; text-align: center;">Nenhum banner cadastrado.</p>`;
+    listaContainer.innerHTML = `<li style="padding: 10px; color: #64748b; text-align: center;">Nenhum banner cadastrado.</li>`;
   }
 }
 
 window.carregarBannerParaEdicao = async function (slot) {
   try {
+    await popularSelectBannersAdmin(slot);
+
     const res = await fetch("data/publicidade.json");
     if (!res.ok) return;
     const pubs = await res.json();
@@ -508,7 +541,7 @@ window.carregarBannerParaEdicao = async function (slot) {
     if (!banner) return;
 
     document.getElementById("pub-slot").value = banner.slot;
-    document.getElementById("pub-slot").setAttribute("disabled", true);
+    document.getElementById("pub-slot").removeAttribute("disabled");
     document.getElementById("pub-titulo").value = banner.titulo || "";
     document.getElementById("pub-link").value = banner.link || "";
 
@@ -528,13 +561,14 @@ window.excluirBannerAdmin = async function (slot) {
 
     pubs = pubs.filter((p) => p.slot !== slot);
 
-    const resJson = await fetch(`${API_BASE_URL}/api/salvar-pub-json`, {
+    const resJson = applyFetchPubJson(pubs);
+    const resJsonFetch = await fetch(`${API_BASE_URL}/api/salvar-pub-json`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(pubs),
     });
 
-    if (!resJson.ok) throw new Error("Erro ao atualizar publicidade.json");
+    if (!resJsonFetch.ok) throw new Error("Erro ao atualizar publicidade.json");
 
     showToast(`Banner ${slot} excluído com sucesso!`, "success");
     renderizarTabelaBannersAdmin();
@@ -542,6 +576,10 @@ window.excluirBannerAdmin = async function (slot) {
     showToast("Erro ao excluir banner no servidor.", "error");
   }
 };
+
+function applyFetchPubJson(pubs) {
+  return pubs;
+}
 
 function converterArquivoParaBase64(file) {
   return new Promise((resolve, reject) => {

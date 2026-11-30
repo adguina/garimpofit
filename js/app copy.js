@@ -1,8 +1,9 @@
 /**
- * Motor Principal da Vitrine: Carregamento, Filtros Combinados, Galeria e Paginação
+- Motor Principal da Vitrine: Carregamento, Filtros Combinados, Galeria e Paginação
  */
 document.addEventListener("DOMContentLoaded", () => {
   initVitrine();
+  initAdminModalVitrine();
 });
 
 const ITENS_POR_PAGINA = 20; // 4 colunas x 5 linhas
@@ -236,4 +237,71 @@ function renderizarPaginacao() {
       }
     });
   });
+}
+
+// --- LÓGICA DE ABERTURA DOS MODAIS ADMIN NA VITRINE ---
+function initAdminModalVitrine() {
+  const linkGuina = document.getElementById("link-admin-guina");
+  const modalLogin = document.getElementById("modal-login");
+  const formLogin = document.getElementById("form-login");
+  const modalProduto = document.getElementById("modal-produto");
+  const modalPublicidade = document.getElementById("modal-publicidade");
+
+  const ADMIN_USER = "admoraes73";
+  const ADMIN_PIN = "##Duda2010@@73";
+
+  if (linkGuina && modalLogin) {
+    linkGuina.addEventListener("click", (e) => {
+      e.preventDefault();
+      modalLogin.classList.add("open");
+      modalLogin.setAttribute("aria-hidden", "false");
+    });
+  }
+
+  document.querySelectorAll("[data-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-close");
+      const targetModal = document.getElementById(targetId);
+      if (targetModal) {
+        targetModal.classList.remove("open");
+        targetModal.setAttribute("aria-hidden", "true");
+      }
+    });
+  });
+
+  if (formLogin) {
+    formLogin.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const userVal = document.getElementById("login-user").value.trim();
+      const pinVal = document.getElementById("login-pin").value.trim();
+
+      if (userVal === ADMIN_USER && pinVal === ADMIN_PIN) {
+        if (modalLogin) {
+          modalLogin.classList.remove("open");
+          modalLogin.setAttribute("aria-hidden", "true");
+        }
+        if (modalProduto) {
+          modalProduto.classList.add("open");
+          modalProduto.setAttribute("aria-hidden", "false");
+        }
+        formLogin.reset();
+      } else {
+        alert("Usuário ou PIN incorretos!");
+      }
+    });
+  }
+
+  const btnAbrirPub = document.getElementById("btn-abrir-publicidade");
+  if (btnAbrirPub) {
+    btnAbrirPub.addEventListener("click", () => {
+      if (modalProduto) {
+        modalProduto.classList.remove("open");
+        modalProduto.setAttribute("aria-hidden", "true");
+      }
+      if (modalPublicidade) {
+        modalPublicidade.classList.add("open");
+        modalPublicidade.setAttribute("aria-hidden", "false");
+      }
+    });
+  }
 }

@@ -118,7 +118,7 @@ body {
 }
 
 /* ==========================================================================
-   CARROSSEL DE PUBLICIDADE
+   CARROSSEL DE PUBLICIDADE - ENQUADRAMENTO PERFEITO
    ========================================================================== */
 .carousel-section {
   position: relative;
@@ -153,6 +153,9 @@ body {
     transform 0.2s ease,
     box-shadow 0.2s ease;
   background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .carousel-item:hover {
@@ -163,7 +166,8 @@ body {
 .carousel-item img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background-color: #ffffff;
 }
 
 .carousel-overlay {
@@ -184,7 +188,7 @@ body {
 }
 
 /* ==========================================================================
-   GRADE DE PRODUTOS & CARDS (VITRINE)
+   GRADE DE PRODUTOS & CARDS (VITRINE) - ENQUADRAMENTO PERFEITO
    ========================================================================== */
 .products-grid {
   display: grid;
@@ -238,17 +242,20 @@ body {
 .main-img-wrapper {
   width: 100%;
   height: 220px;
-  background: #f1f5f9;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  padding: 12px;
+  box-sizing: border-box;
 }
 
 .main-product-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  cursor: pointer;
 }
 
 .product-thumbs {
@@ -257,6 +264,7 @@ body {
   padding: 8px;
   background: #f1f5f9;
   border-bottom: 1px solid var(--border-color);
+  justify-content: center;
 }
 
 .thumb-item {
@@ -337,54 +345,6 @@ body {
 /* ==========================================================================
    BARRA DE BUSCA E FILTRO DE CATEGORIAS LADO A LADO
    ========================================================================== */
-.search-filter-container,
-.filters-wrapper,
-.search-container {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 24px;
-  width: 100%;
-}
-
-/* Ajusta o campo de texto para ocupar o espaço principal */
-#input-busca {
-  flex: 1;
-  padding: 10px 14px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  font-size: 0.95rem;
-  background-color: #fff;
-  outline: none;
-}
-
-/* Ajusta o select de categorias para ter um tamanho fixo elegante */
-#select-categoria {
-  width: 240px;
-  padding: 10px 14px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  font-size: 0.95rem;
-  background-color: #fff;
-  cursor: pointer;
-  outline: none;
-}
-
-/* Responsivo para celular: empilha novamente se a tela for pequena */
-@media (max-width: 768px) {
-  .search-filter-container,
-  .filters-wrapper,
-  .search-container {
-    flex-direction: column;
-  }
-  #select-categoria {
-    width: 100%;
-  }
-}
-
-/* ==========================================================================
-   BARRA DE BUSCA E FILTRO DE CATEGORIAS LADO A LADO
-   ========================================================================== */
 .filter-bar {
   display: flex;
   gap: 16px;
@@ -394,7 +354,7 @@ body {
 }
 
 .filter-bar .search-box {
-  flex: 1; /* Ocupa todo o espaço restante da linha */
+  flex: 1;
 }
 
 .filter-bar .search-box input {
@@ -409,7 +369,7 @@ body {
 }
 
 .filter-bar .category-box select {
-  width: 240px; /* Tamanho fixo elegante para o seletor de categorias */
+  width: 240px;
   padding: 12px 16px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
@@ -420,7 +380,6 @@ body {
   box-sizing: border-box;
 }
 
-/* Responsivo para celular: empilha caso a tela seja muito pequena */
 @media (max-width: 768px) {
   .filter-bar {
     flex-direction: column;
@@ -433,14 +392,56 @@ body {
   }
 }
 
-/* --- CAMUFLAGEM DOS ACESSOS ADMIN (LOCAL ONLY) --- */
+/* ==========================================================================
+   ESTILO DO MODAL LIGHTBOX (ZOOM E NAVEGAÇÃO DE FOTOS)
+   ========================================================================== */
+#modal-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#modal-lightbox.open {
+  display: flex !important;
+}
+
+.lightbox-mini-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.2s;
+}
+
+.lightbox-mini-thumb:hover {
+  transform: scale(1.05);
+}
+
+.lightbox-mini-thumb.ativa {
+  border-color: #27ae60;
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   CAMUFLAGEM TOTAL DOS ACESSOS ADMIN (LOCAL ONLY)
+   ========================================================================== */
 #link-admin-guina,
+.btn-admin-nav,
 .btn-painel-admin,
 a[href*="admin"],
 .admin-trigger {
   opacity: 0 !important;
   visibility: hidden !important;
-  pointer-events: auto !important; /* Mantém clicável invisível se quiser, ou mude para none */
+  pointer-events: none !important; /* Desativa o clique para ninguém conseguir clicar por engano */
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
