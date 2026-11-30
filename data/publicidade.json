@@ -1,0 +1,32 @@
+[
+  {
+    "slot": "puimg1",
+    "titulo": "CANAL YOUTUBE GUINA",
+    "link": "https://www.youtube.com/channel/UCvaAQ-nRW8shPWPPUnsEovw",
+    "extensao": "png"
+  },
+  {
+    "slot": "puimg2",
+    "titulo": "MERCADO LIVRE",
+    "link": "https://www.mercadolivre.com.br/",
+    "extensao": "png"
+  },
+  {
+    "slot": "puimg3",
+    "titulo": "SHOPEE",
+    "link": "https://shopee.com.br",
+    "extensao": "png"
+  },
+  {
+    "slot": "puimg4",
+    "titulo": "GIT HUB GUINA",
+    "link": "https://github.com/adguina",
+    "extensao": "png"
+  },
+  {
+    "slot": "puimg5",
+    "titulo": "BASIC WHEY 1KG GROWTH",
+    "link": "https://s.shopee.com.br/3VmEjauVEl",
+    "extensao": "jpg"
+  }
+]

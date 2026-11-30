@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vitrine de Ofertas</title>
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+  </head>
+  <body>
+    <!-- Contentor de Notificações Modernas (Toasts) -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Cabeçalho -->
+    <header class="top-header">
+      <div class="container header-content">
+        <a href="index.html" class="logo-link">
+          <img
+            src="imgsistema/logo.png"
+            alt="Logotipo"
+            class="logo-img"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'inline-block';
+            "
+          />
+          <span class="logo-fallback" style="display: none"
+            >VITRINE STORE - Compras 100% Seguras links de afiliados ML e
+            SHOPEE</span
+          >
+        </a>
+        <div class="header-actions">
+          <span class="badge-ofertas">Ofertas Selecionadas</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Banner Principal (Folder) -->
+      <section class="hero-banner">
+        <img
+          src="imgsistema/imgfolder.png"
+          alt="Banner Principal"
+          class="img-folder"
+          onerror="
+            this.src =
+              'https://placehold.co/1200x320/4f46e5/ffffff?text=BANNER+PRINCIPAL+(imgsistema/imgfolder.png)'
+          "
+        />
+      </section>
+
+      <!-- Carrossel de Publicidade (3 visíveis por vez) -->
+      <section class="carousel-section" id="carousel-section">
+        <button
+          type="button"
+          class="carousel-btn prev"
+          id="carousel-prev"
+          aria-label="Anterior"
+        >
+          &#10094;
+        </button>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carousel-track">
+            <!-- Preenchido dinamicamente via carousel.js -->
+          </div>
+        </div>
+        <button
+          type="button"
+          class="carousel-btn next"
+          id="carousel-next"
+          aria-label="Próximo"
+        >
+          &#10095;
+        </button>
+      </section>
+
+      <!-- Barra de Busca e Categorias Lado a Lado -->
+      <section class="filter-bar">
+        <div class="search-box">
+          <input
+            type="text"
+            id="input-busca"
+            placeholder="Buscar produtos pelo nome..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="category-box">
+          <select id="select-categoria">
+            <option value="">Todas as categorias</option>
+            <option value="ACESSÓRIOS">ACESSÓRIOS</option>
+            <option value="FERRAMENTAS">FERRAMENTAS</option>
+            <option value="ROUPAS">ROUPAS</option>
+            <option value="BRINQUEDO">BRINQUEDO</option>
+            <option value="PESCA">PESCA</option>
+            <option value="CASA">CASA</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Grade de Produtos (Vitrine) -->
+      <section class="products-section">
+        <div class="products-grid" id="products-grid">
+          <!-- Cards renderizados via app.js -->
+        </div>
+        <div id="empty-state" class="empty-state" style="display: none">
+          <p>Nenhum produto encontrado para os filtros selecionados.</p>
+        </div>
+      </section>
+
+      <!-- Paginação Dinâmica -->
+      <nav
+        class="pagination-nav"
+        id="pagination-nav"
+        aria-label="Navegação de páginas"
+      >
+        <!-- Botões gerados via app.js -->
+      </nav>
+    </main>
+
+    <!-- Rodapé com link discreto "guina" -->
+    <footer class="main-footer">
+      <div class="container">
+        <p>
+          Direitos Autorais &copy; 2026 - Todos os direitos reservados |
+          <a href="#" id="link-admin-guina" class="secret-link">guina</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- =========================================================
+       MODAL 1: AUTENTICAÇÃO (USER & PIN)
+       ========================================================= -->
+    <div id="modal-login" class="modal-overlay" aria-hidden="true">
+      <div class="modal-box modal-sm">
+        <div class="modal-header">
+          <h2>Acesso Restrito</h2>
+          <button type="button" class="modal-close" data-close="modal-login">
+            &times;
+          </button>
+        </div>
+        <form id="form-login" class="modal-body">
+          <div class="form-group">
+            <label for="login-user">Usuário</label>
+            <input
+              type="text"
+              id="login-user"
+              required
+              autocomplete="off"
+              placeholder="Digite o usuário"
+            />
+          </div>
+          <div class="form-group">
+            <label for="login-pin">PIN de Segurança</label>
+            <input
+              type="password"
+              id="login-pin"
+              required
+              placeholder="Digite o PIN"
+            />
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-close="modal-login"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">Entrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================================================
+       MODAL 2: CADASTRO DE PRODUTOS
+       ========================================================= -->
+    <div id="modal-produto" class="modal-overlay" aria-hidden="true">
+      <div class="modal-box modal-lg">
+        <div class="modal-header">
+          <div>
+            <h2>Cadastro de Produto</h2>
+            <small class="subtitle-info"
+              >Total cadastrado: <strong id="contador-produtos">0</strong> / 50
+              produtos</small
+            >
+          </div>
+          <div class="header-modal-actions">
+            <button
+              type="button"
+              id="btn-abrir-publicidade"
+              class="btn-link-modal"
+            >
+              Gerenciar Publicidades (Carrossel)
+            </button>
+            <button
+              type="button"
+              class="modal-close"
+              data-close="modal-produto"
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <form id="form-produto" class="modal-body">
+          <div class="form-row">
+            <div class="form-group col-3">
+              <label for="prod-id">ID Manual *</label>
+              <input
+                type="text"
+                id="prod-id"
+                required
+                placeholder="Ex: 101"
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-group col-6">
+              <label for="prod-nome">Nome do Produto *</label>
+              <input
+                type="text"
+                id="prod-nome"
+                class="input-uppercase"
+                required
+                placeholder="NOME DO PRODUTO"
+              />
+            </div>
+            <div class="form-group col-3">
+              <label for="prod-preco">Preço (R$) *</label>
+              <input
+                type="number"
+                id="prod-preco"
+                step="0.01"
+                min="0.01"
+                required
+                placeholder="0,00"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-4">
+              <label for="prod-categoria">Categoria *</label>
+              <select id="prod-categoria" class="input-uppercase" required>
+                <option value="">Selecione a categoria...</option>
+                <option value="ACESSÓRIOS">ACESSÓRIOS</option>
+                <option value="FERRAMENTAS">FERRAMENTAS</option>
+                <option value="ROUPAS">ROUPAS</option>
+                <option value="BRINQUEDO">BRINQUEDO</option>
+                <option value="PESCA">PESCA</option>
+                <option value="CASA">CASA</option>
+              </select>
+            </div>
+            <div class="form-group col-8">
+              <label for="prod-link">Link de Venda (Afiliado/Checkout) *</label>
+              <input
+                type="url"
+                id="prod-link"
+                required
+                placeholder="https://..."
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-fotos"
+              >Selecionar as 3 Fotos de uma vez (1ª = Principal, 2ª e 3ª =
+              Miniaturas) *</label
+            >
+            <input
+              type="file"
+              id="prod-fotos"
+              accept="image/*"
+              multiple
+              required
+              class="file-input"
+            />
+            <small class="help-text"
+              >As imagens serão salvas automaticamente como
+              <strong>{ID}-img1</strong>, <strong>{ID}-img2</strong> e
+              <strong>{ID}-img3</strong> na pasta <code>/imgvenda</code>.</small
+            >
+            <div id="preview-fotos-produto" class="preview-fotos-grid"></div>
+          </div>
+
+          <div class="modal-footer space-between">
+            <button
+              type="button"
+              id="btn-exportar-json"
+              class="btn btn-outline"
+            >
+              Sincronizar produtos.json
+            </button>
+            <div class="footer-right-btns">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-close="modal-produto"
+              >
+                Fechar
+              </button>
+              <button type="submit" class="btn btn-success">
+                Salvar Produto
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================================================
+       MODAL 3: CADASTRO DE PUBLICIDADE (puimg1 até puimg10)
+       ========================================================= -->
+    <div id="modal-publicidade" class="modal-overlay" aria-hidden="true">
+      <div class="modal-box modal-md">
+        <div class="modal-header">
+          <div>
+            <h2>Publicidades do Carrossel</h2>
+            <small class="subtitle-info"
+              >Configuração de <code>puimg1</code> até
+              <code>puimg10</code> (pasta <code>/imgsistema</code>)</small
+            >
+          </div>
+          <button
+            type="button"
+            class="modal-close"
+            data-close="modal-publicidade"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form id="form-publicidade" class="modal-body">
+          <div class="form-row">
+            <div class="form-group col-4">
+              <label for="pub-slot">Posição / Arquivo *</label>
+              <select id="pub-slot" required>
+                <option value="puimg1">puimg1 (Banner 1)</option>
+                <option value="puimg2">puimg2 (Banner 2)</option>
+                <option value="puimg3">puimg3 (Banner 3)</option>
+                <option value="puimg4">puimg4 (Banner 4)</option>
+                <option value="puimg5">puimg5 (Banner 5)</option>
+                <option value="puimg6">puimg6 (Banner 6)</option>
+                <option value="puimg7">puimg7 (Banner 7)</option>
+                <option value="puimg8">puimg8 (Banner 8)</option>
+                <option value="puimg9">puimg9 (Banner 9)</option>
+                <option value="puimg10">puimg10 (Banner 10)</option>
+              </select>
+            </div>
+            <div class="form-group col-8">
+              <label for="pub-titulo">Título / Descrição Curta</label>
+              <input
+                type="text"
+                id="pub-titulo"
+                class="input-uppercase"
+                placeholder="Ex: PROMOÇÃO TECH"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pub-link">Link de Destino ao Clicar *</label>
+            <input
+              type="url"
+              id="pub-link"
+              required
+              placeholder="https://..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="pub-foto">Imagem do Banner (Opcional)</label>
+            <input
+              type="file"
+              id="pub-foto"
+              accept="image/*"
+              class="file-input"
+            />
+          </div>
+
+          <div class="pub-list-container">
+            <h4>Banners Configurados:</h4>
+            <ul id="lista-publicidades-ativas" class="pub-list"></ul>
+          </div>
+
+          <div class="modal-footer space-between">
+            <button
+              type="button"
+              id="btn-exportar-pub-json"
+              class="btn btn-outline"
+            >
+              Sincronizar publicidade.json
+            </button>
+            <div class="footer-right-btns">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-close="modal-publicidade"
+              >
+                Voltar
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Salvar Banner
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/toast.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
