@@ -3,3 +3,6 @@ admin.html
 css/admin.css
 js/admin.js
 
+# --- A JOGADA DE MESTRE: IGNORAR O CSS MODIFICADO ---
+# Impede que o CSS modificado com a camuflagem suba para o GitHub
+css/style.css
