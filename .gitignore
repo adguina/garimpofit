@@ -3,8 +3,3 @@ admin.html
 css/admin.css
 js/admin.js
 
-# Pastas de imagens e dados locais de produtos e banners
-data/produtos.json
-data/publicidade.json
-imgvenda/
-imgsistema/
