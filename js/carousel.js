@@ -109,7 +109,7 @@ async function initCarousel() {
 
   function startAutoplay() {
     stopAutoplay();
-    autoplayTimer = setInterval(nextSlide, 3000); // Roda a cada 3 segundos
+    autoplayTimer = setInterval(nextSlide, 2000); // Roda a cada 3 segundos
   }
 
   function stopAutoplay() {
