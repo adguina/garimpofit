@@ -1,18 +1,10 @@
 [
   {
     "id": "JYG5YF-80E5",
-    "nome": "WHEY PROTEIN 100% CONCENTRADO PREMIUM 840G PROFIT",
+    "nome": "WHEY_2  PROTEIN 100% CONCENTRADO PREMIUM 840G PROFIT",
     "preco": 78.9,
     "categoria": "ACESSÓRIOS",
     "linkVenda": "https://meli.la/1HUBUZa",
-    "extensaoImg": "webp"
-  },
-  {
-    "id": "JYG5YF-N6FP",
-    "nome": "SCOOTER MOTO ELÉTRICA BRAVEE EX500 500W COM CESTA SCOOTER MOTO ELÉTRICA BRAVEE EX500 500W COM CESTA SCOOTER MOTO ELÉTRICA BRAVEE EX500 500W COM CESTA SCOOTER MOTO ELÉTRICA BRAVEE EX500 500W COM CESTA SCOOTER MOTO ELÉTRICA BRAVEE EX500 500W COM CESTASCOOTER MOTO ELÉTRICA BRAVEE EX500 500W COM CESTA SCOOTER MOTO ELÉTRICA BRAVEE EX500 500W COM CESTA  ACESSE A LOJA OFICIAL DE BRAVEE SPORTS   NOVO  |  +100 VENDIDOS SCOOTER MOTO ELÉTRICA BRAVEE",
-    "preco": 4559,
-    "categoria": "ACESSÓRIOS",
-    "linkVenda": "https://meli.la/1EJqZwT",
     "extensaoImg": "webp"
   },
   {
@@ -21,22 +13,6 @@
     "preco": 111,
     "categoria": "FERRAMENTAS",
     "linkVenda": "https://meli.la/2EWW82U",
-    "extensaoImg": "webp"
-  },
-  {
-    "id": "JYG5YF-PQ8G",
-    "nome": "CAMISETE SOCIAL FEMININA",
-    "preco": 40,
-    "categoria": "ROUPAS",
-    "linkVenda": "https://meli.la/31rFZk9",
-    "extensaoImg": "webp"
-  },
-  {
-    "id": "JYG5YF-67NY",
-    "nome": "CAMISA",
-    "preco": 39,
-    "categoria": "ROUPAS",
-    "linkVenda": "https://meli.la/2NKU3x6",
     "extensaoImg": "webp"
   }
 ]

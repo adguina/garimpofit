@@ -25,10 +25,29 @@
               this.nextElementSibling.style.display = 'inline-block';
             "
           />
-          <span class="logo-fallback" style="display: none">VITRINE STORE</span>
+          <span class="logo-fallback" style="display: none"
+            >VITRINE STORE - Compras 100% Seguras links de afiliados ML e
+            SHOPEE</span
+          >
         </a>
         <div class="header-actions">
           <span class="badge-ofertas">Ofertas Selecionadas</span>
+          <!-- Botão simples de acesso ao painel admin local -->
+          <a
+            href="admin.html"
+            class="btn-admin-nav"
+            style="
+              margin-left: 15px;
+              padding: 6px 12px;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 4px;
+              text-decoration: none;
+              font-size: 0.85rem;
+              font-weight: bold;
+            "
+            >Painel Admin</a
+          >
         </div>
       </div>
     </header>
@@ -47,7 +66,7 @@
         />
       </section>
 
-      <!-- Carrossel de Publicidade (3 visíveis por vez, adaptativo de 1 a 10) -->
+      <!-- Carrossel de Publicidade (3 visíveis por vez) -->
       <section class="carousel-section" id="carousel-section">
         <button
           type="button"
@@ -72,7 +91,7 @@
         </button>
       </section>
 
-      <!-- Barra de Busca Combinada -->
+      <!-- Barra de Busca e Categorias Lado a Lado -->
       <section class="filter-bar">
         <div class="search-box">
           <input
@@ -85,11 +104,17 @@
         <div class="category-box">
           <select id="select-categoria">
             <option value="">Todas as categorias</option>
+            <option value="ACESSÓRIOS">ACESSÓRIOS</option>
+            <option value="FERRAMENTAS">FERRAMENTAS</option>
+            <option value="ROUPAS">ROUPAS</option>
+            <option value="BRINQUEDO">BRINQUEDO</option>
+            <option value="PESCA">PESCA</option>
+            <option value="CASA">CASA</option>
           </select>
         </div>
       </section>
 
-      <!-- Grade de Produtos (4 colunas x 5 linhas = 20 por página) -->
+      <!-- Grade de Produtos (Vitrine) -->
       <section class="products-section">
         <div class="products-grid" id="products-grid">
           <!-- Cards renderizados via app.js -->
@@ -99,7 +124,7 @@
         </div>
       </section>
 
-      <!-- Paginação Dinâmica (Até 4 páginas conforme preenchimento) -->
+      <!-- Paginação Dinâmica -->
       <nav
         class="pagination-nav"
         id="pagination-nav"
@@ -233,15 +258,15 @@
           <div class="form-row">
             <div class="form-group col-4">
               <label for="prod-categoria">Categoria *</label>
-              <input
-                type="text"
-                id="prod-categoria"
-                class="input-uppercase"
-                list="lista-categorias-datalist"
-                required
-                placeholder="Ex: TECH, FASHION..."
-              />
-              <datalist id="lista-categorias-datalist"></datalist>
+              <select id="prod-categoria" class="input-uppercase" required>
+                <option value="">Selecione a categoria...</option>
+                <option value="ACESSÓRIOS">ACESSÓRIOS</option>
+                <option value="FERRAMENTAS">FERRAMENTAS</option>
+                <option value="ROUPAS">ROUPAS</option>
+                <option value="BRINQUEDO">BRINQUEDO</option>
+                <option value="PESCA">PESCA</option>
+                <option value="CASA">CASA</option>
+              </select>
             </div>
             <div class="form-group col-8">
               <label for="prod-link">Link de Venda (Afiliado/Checkout) *</label>
@@ -268,10 +293,9 @@
               class="file-input"
             />
             <small class="help-text"
-              >As imagens serão renomeadas automaticamente para
+              >As imagens serão salvas automaticamente como
               <strong>{ID}-img1</strong>, <strong>{ID}-img2</strong> e
-              <strong>{ID}-img3</strong> para você salvar na pasta
-              <code>/imgvenda</code>.</small
+              <strong>{ID}-img3</strong> na pasta <code>/imgvenda</code>.</small
             >
             <div id="preview-fotos-produto" class="preview-fotos-grid"></div>
           </div>
@@ -282,7 +306,7 @@
               id="btn-exportar-json"
               class="btn btn-outline"
             >
-              Baixar produtos.json Atualizado
+              Sincronizar produtos.json
             </button>
             <div class="footer-right-btns">
               <button
@@ -362,9 +386,7 @@
           </div>
 
           <div class="form-group">
-            <label for="pub-foto"
-              >Imagem do Banner (Opcional - baixa já renomeada)</label
-            >
+            <label for="pub-foto">Imagem do Banner (Opcional)</label>
             <input
               type="file"
               id="pub-foto"
@@ -373,7 +395,6 @@
             />
           </div>
 
-          <!-- Lista resumida das publicidades ativas -->
           <div class="pub-list-container">
             <h4>Banners Configurados:</h4>
             <ul id="lista-publicidades-ativas" class="pub-list"></ul>
@@ -385,7 +406,7 @@
               id="btn-exportar-pub-json"
               class="btn btn-outline"
             >
-              Baixar publicidade.json
+              Sincronizar publicidade.json
             </button>
             <div class="footer-right-btns">
               <button
@@ -408,6 +429,6 @@
     <script src="js/toast.js"></script>
     <script src="js/carousel.js"></script>
     <script src="js/app.js"></script>
-    <script src="js/admin.js"></script>
+    <!--script src="js/admin.js"></script-->
   </body>
 </html>
