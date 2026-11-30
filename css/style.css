@@ -609,7 +609,7 @@ a[href*="admin"],
 .admin-trigger {
   opacity: 0 !important;
   visibility: hidden !important;
-  pointer-events: none !important; /* Desativa o clique para ninguém conseguir clicar por engano */
+  pointer-events: none !important;
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;

@@ -89,7 +89,7 @@ async function initAdminSystem() {
   const cardProdutos = document.getElementById("card-abrir-produtos");
   if (cardProdutos) {
     cardProdutos.addEventListener("click", () => {
-      if (modalproduto) modalproduto.classList.add("open");
+      if (modalProduto) modalProduto.classList.add("open");
       atualizarContadorProdutos();
       renderizarTabelaGerenciamento();
     });
@@ -147,7 +147,7 @@ async function initAdminSystem() {
     });
   }
 
-  // Submissão de Produtos
+  // Submissão de Produtos (Com proteção contra ID duplicado em novos cadastros)
   const formProduto = document.getElementById("form-produto");
   if (formProduto) {
     formProduto.addEventListener("submit", async (e) => {
@@ -170,17 +170,33 @@ async function initAdminSystem() {
       const files = filesInput.files;
       let primeiraExt = "webp";
       const produtoExistente = produtosMemoria.find((p) => p.id === id);
+      const isModoEdicao = document
+        .getElementById("prod-id")
+        .hasAttribute("readonly");
+
+      // Impede salvar novo produto se o ID já existir na memória
+      if (!isModoEdicao && produtoExistente) {
+        showToast(
+          `O ID "${id}" já está em uso! Escolha outro código ou edite o existente.`,
+          "error",
+        );
+        return;
+      }
 
       if (files.length > 0) {
-        if (files.length < 3) {
-          showToast("Selecione exatamente 3 fotos para o produto!", "warning");
+        if (files.length < 3 && !isModoEdicao) {
+          showToast(
+            "Selecione exatamente 3 fotos para o novo produto!",
+            "warning",
+          );
           return;
         }
 
         primeiraExt = (files[0].name.split(".").pop() || "webp").toLowerCase();
 
         try {
-          for (let i = 0; i < 3; i++) {
+          const limit = Math.min(files.length, 3);
+          for (let i = 0; i < limit; i++) {
             const file = files[i];
             const ext = (file.name.split(".").pop() || "webp").toLowerCase();
             const novoNome = `${id}-img${i + 1}.${ext}`;
