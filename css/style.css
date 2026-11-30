@@ -120,7 +120,7 @@ body {
 /* ==========================================================================
    CARROSSEL DE PUBLICIDADE - ENQUADRAMENTO PERFEITO
    ========================================================================== */
-.carousel-section {
+/*.carousel-section {
   position: relative;
   margin-bottom: 24px;
   display: flex;
@@ -185,6 +185,84 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   margin: 0;
+}*/
+
+/* ==========================================================================
+   CARROSSEL DE PUBLICIDADE - AJUSTADO PARA NÍTIDO E SEM CORTES
+   ========================================================================== */
+.carousel-section {
+  position: relative;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.carousel-viewport {
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.4s ease-in-out;
+  will-change: transform;
+}
+
+.carousel-item {
+  flex: 0 0 calc((100% - 32px) / 3);
+  min-width: 260px;
+  aspect-ratio: 380 / 160;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  background-color: #12141c; /* Fundo escuro elegante para preencher proporções se necessário */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Mostra a imagem inteira sem dar zoom ou cortar as bordas */
+  display: block;
+}
+
+.carousel-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  padding: 8px 12px;
+  color: #ffffff;
+}
+
+.carousel-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Responsivo para celulares */
+@media (max-width: 768px) {
+  .carousel-item {
+    flex: 0 0 calc((100% - 16px) / 2);
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-item {
+    flex: 0 0 100%;
+  }
 }
 
 /* ==========================================================================
