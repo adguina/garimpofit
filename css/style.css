@@ -600,6 +600,158 @@ input::placeholder {
 }
 
 /* ==========================================================================
+   ESTILOS DA FITA DE REDES SOCIAIS (EXATAMENTE COMO NA REFERÊNCIA)
+   ========================================================================== */
+.redes-destaque-container {
+  width: 100%;
+  margin: 15px 0 25px 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 15px;
+}
+
+.redes-destaque-inner {
+  width: 100%;
+  max-width: 1200px;
+  /* Gradiente horizontal de azul/roxo profundo para rosa/magenta vibrante */
+  background: linear-gradient(
+    90deg,
+    #1e1b4b 0%,
+    #4c1d95 35%,
+    #701a75 70%,
+    #db2777 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap; /* Mantém tudo em uma linha reta como na imagem */
+  gap: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.redes-titulo {
+  color: #facc15; /* Dourado/Amarelo brilhante */
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap; /* Impede que o texto quebre linha */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.redes-links-grupo {
+  display: flex;
+  gap: 12px;
+  flex-wrap: nowrap; /* Mantém os botões alinhados na mesma linha */
+  align-items: center;
+}
+
+.rede-btn {
+  background: rgba(
+    15,
+    15,
+    20,
+    0.6
+  ); /* Fundo escuro translúcido para os botões */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.rede-btn:hover {
+  background: rgba(219, 39, 119, 0.4);
+  border-color: #facc15;
+  color: #facc15;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsividade perfeita para celulares (quando a tela for menor) */
+@media (max-width: 900px) {
+  .redes-destaque-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 12px;
+    flex-wrap: wrap;
+  }
+  .redes-links-grupo {
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .rede-btn {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+  }
+}
+
+/* ==========================================================================
+   MENU DISCRETO DE RODAPÉ (PÁGINAS LEGAIS)
+   ========================================================================== */
+.main-footer {
+  background: #0a0a0c;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px 0;
+  margin-top: 40px;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.footer-content-flex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.footer-menu-discreto {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.footer-menu-discreto a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-menu-discreto a:hover {
+  color: #facc15; /* Dourado ao passar o mouse */
+  text-decoration: underline;
+}
+
+.footer-menu-discreto .separator {
+  color: #4b5563;
+  font-size: 0.7rem;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* ==========================================================================
    CAMUFLAGEM TOTAL DOS ACESSOS ADMIN (LOCAL ONLY)
    ========================================================================== */
 #link-admin-guina,

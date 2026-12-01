@@ -140,5 +140,5 @@ app.post(
 );
 
 app.listen(PORT, () => {
-  console.log(`🚀 Servidor local rodando em http://localhost:${PORT}`);
+  console.log(`🚀 Servidor local rodando em http://192.168.0.131:${PORT}`);
 });

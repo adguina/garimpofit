@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="favicon/favicon.ico" />
+    <!-- Inclusão do Font Awesome para os ícones das redes sociais -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <!-- Estilos Separados das Modais Legais -->
+    <link rel="stylesheet" href="css/modais-legais.css" />
     <title>Vitrine de Ofertas</title>
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/style.css" />
@@ -115,6 +122,53 @@
         </div>
       </section>
 
+      <!-- ==========================================================================
+           FITA DE DESTAQUE - REDES SOCIAIS & AFILIADOS (GARIMPO FIT)
+           ========================================================================== -->
+      <div class="redes-destaque-container">
+        <div class="redes-destaque-inner">
+          <span class="redes-titulo">🔥 ACOMPANHE NOSSAS REDES:</span>
+          <div class="redes-links-grupo">
+            <a
+              href="https://www.youtube.com/@SeuCanal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rede-btn youtube"
+            >
+              <i class="fab fa-youtube"></i>
+              <span>YouTube</span>
+            </a>
+            <a
+              href="https://www.instagram.com/SeuPerfil"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rede-btn instagram"
+            >
+              <i class="fab fa-instagram"></i>
+              <span>Instagram</span>
+            </a>
+            <a
+              href="https://www.facebook.com/SuaPagina"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rede-btn facebook"
+            >
+              <i class="fab fa-facebook"></i>
+              <span>Facebook</span>
+            </a>
+            <a
+              href="https://whatsapp.com/channel/SeuCanal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rede-btn whatsapp"
+            >
+              <i class="fab fa-whatsapp"></i>
+              <span>Canal WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
       <!-- Grade de Produtos (Vitrine) -->
       <section class="products-section">
         <div class="products-grid" id="products-grid">
@@ -135,15 +189,308 @@
       </nav>
     </main>
 
-    <!-- Rodapé com link discreto "guina" configurado para abrir o modal de login -->
+    <!-- Rodapé com Menu Legal Discreto e link "guina" -->
     <footer class="main-footer">
-      <div class="container">
-        <p>
-          Direitos Autorais &copy; 2026 - Todos os direitos reservados |
+      <div class="container footer-content-flex">
+        <ul class="footer-menu-discreto">
+          <li><a href="#" data-abrir-modal="modal-sobre">Sobre</a></li>
+          <li><span class="separator">•</span></li>
+          <li>
+            <a href="#" data-abrir-modal="modal-aviso">Aviso de Afiliado</a>
+          </li>
+          <li><span class="separator">•</span></li>
+          <li>
+            <a href="#" data-abrir-modal="modal-privacidade"
+              >Política de Privacidade</a
+            >
+          </li>
+        </ul>
+        <p class="footer-copy">
+          &copy; 2026 Garimpo Fit - Todos os direitos reservados |
           <a href="#" id="link-admin-guina" class="secret-link">guina</a>
         </p>
       </div>
     </footer>
+
+    <!-- ==========================================================================
+       MODAIS LEGAIS (ESTILO CINEMATOGRÁFICO COM FAIXA DE REDES)
+       ========================================================================== -->
+
+    <!-- Modal 1: Sobre Nós -->
+    <div id="modal-sobre" class="modal-legal-overlay" aria-hidden="true">
+      <div class="modal-legal-box">
+        <button
+          type="button"
+          class="modal-legal-close"
+          data-fechar-modal="modal-sobre"
+        >
+          &times;
+        </button>
+
+        <div class="badge-tag-modal"><i class="fas fa-fire"></i> SOBRE NÓS</div>
+        <h2>Conectando ideias e transformando o digital</h2>
+        <p>
+          Criamos conteúdo, inovação e experiências digitais para impulsionar a
+          nossa comunidade. Nosso objetivo é inspirar, conectar e transformar a
+          presença digital de milhares de pessoas todos os dias.
+        </p>
+
+        <div class="modal-cards-grid">
+          <div class="modal-card-item">
+            <div class="modal-card-icon"><i class="fas fa-comments"></i></div>
+            <div class="modal-card-title">+100K</div>
+            <div class="modal-card-desc">Comunidade</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="modal-card-title">Conteúdo Diário</div>
+            <div class="modal-card-desc">Sempre Atualizado</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon"><i class="fas fa-rocket"></i></div>
+            <div class="modal-card-title">Inovação & Qualidade</div>
+            <div class="modal-card-desc">Padrão de Excelência</div>
+          </div>
+        </div>
+
+        <div class="modal-redes-wrapper">
+          <span class="modal-redes-titulo">🔥 Acompanhe nossas redes:</span>
+          <div class="modal-redes-botoes">
+            <a
+              href="https://www.youtube.com/@SeuCanal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-youtube"></i> YouTube
+            </a>
+            <a
+              href="https://www.instagram.com/SeuPerfil"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a
+              href="https://www.facebook.com/SuaPagina"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-facebook"></i> Facebook
+            </a>
+            <a
+              href="https://whatsapp.com/channel/SeuCanal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="modal-footer-action">
+          <button
+            type="button"
+            class="btn-acao-cinematografico"
+            data-fechar-modal="modal-sobre"
+          >
+            Conhecer Projetos &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 2: Aviso de Afiliado -->
+    <div id="modal-aviso" class="modal-legal-overlay" aria-hidden="true">
+      <div class="modal-legal-box">
+        <button
+          type="button"
+          class="modal-legal-close"
+          data-fechar-modal="modal-aviso"
+        >
+          &times;
+        </button>
+
+        <div class="badge-tag-modal">
+          <i class="fas fa-handshake"></i> TRANSPARÊNCIA
+        </div>
+        <h2>Aviso de Afiliado & Monetização</h2>
+        <p>
+          O <strong>Garimpo Fit</strong> participa de programas de afiliados
+          (como Mercado Livre, Shopee e parceiros). Quando você clica em nossos
+          links de indicação e realiza uma compra, podemos receber uma pequena
+          comissão, <strong>sem nenhum custo adicional para você</strong>.
+        </p>
+
+        <div class="modal-cards-grid">
+          <div class="modal-card-item">
+            <div class="modal-card-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="modal-card-title">100% Seguro</div>
+            <div class="modal-card-desc">Links Oficiais</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="modal-card-title">Preço Justo</div>
+            <div class="modal-card-desc">Mesmo Valor Final</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="modal-card-title">Indicações Reais</div>
+            <div class="modal-card-desc">Curadoria Especial</div>
+          </div>
+        </div>
+
+        <div class="modal-redes-wrapper">
+          <span class="modal-redes-titulo">🔥 Acompanhe nossas redes:</span>
+          <div class="modal-redes-botoes">
+            <a
+              href="https://www.youtube.com/@SeuCanal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-youtube"></i> YouTube
+            </a>
+            <a
+              href="https://www.instagram.com/SeuPerfil"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a
+              href="https://www.facebook.com/SuaPagina"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-facebook"></i> Facebook
+            </a>
+            <a
+              href="https://whatsapp.com/channel/SeuCanal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="modal-footer-action">
+          <button
+            type="button"
+            class="btn-acao-cinematografico"
+            data-fechar-modal="modal-aviso"
+          >
+            Entendido &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 3: Política de Privacidade -->
+    <div id="modal-privacidade" class="modal-legal-overlay" aria-hidden="true">
+      <div class="modal-legal-box">
+        <button
+          type="button"
+          class="modal-legal-close"
+          data-fechar-modal="modal-privacidade"
+        >
+          &times;
+        </button>
+
+        <div class="badge-tag-modal">
+          <i class="fas fa-user-shield"></i> LGPD & PRIVACIDADE
+        </div>
+        <h2>Política de Privacidade</h2>
+        <p>
+          A sua privacidade é prioridade para nós. O
+          <strong>Garimpo Fit</strong> preza pela transparência no tratamento de
+          dados e respeita rigorosamente as diretrizes da Lei Geral de Proteção
+          de Dados (LGPD). Não armazenamos informações sensíveis de navegação
+          sem o seu consentimento.
+        </p>
+
+        <div class="modal-cards-grid">
+          <div class="modal-card-item">
+            <div class="modal-card-icon"><i class="fas fa-lock"></i></div>
+            <div class="modal-card-title">Dados Protegidos</div>
+            <div class="modal-card-desc">Sigilo Absoluto</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon">
+              <i class="fas fa-cookie-bite"></i>
+            </div>
+            <div class="modal-card-title">Cookies Básicos</div>
+            <div class="modal-card-desc">Melhor Experiência</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon"><i class="fas fa-user-check"></i></div>
+            <div class="modal-card-title">Transparência</div>
+            <div class="modal-card-desc">Respeito ao Usuário</div>
+          </div>
+        </div>
+
+        <div class="modal-redes-wrapper">
+          <span class="modal-redes-titulo">🔥 Acompanhe nossas redes:</span>
+          <div class="modal-redes-botoes">
+            <a
+              href="https://www.youtube.com/@SeuCanal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-youtube"></i> YouTube
+            </a>
+            <a
+              href="https://www.instagram.com/SeuPerfil"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a
+              href="https://www.facebook.com/SuaPagina"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-facebook"></i> Facebook
+            </a>
+            <a
+              href="whatsapp.com/channel/SeuCanal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="modal-footer-action">
+          <button
+            type="button"
+            class="btn-acao-cinematografico"
+            data-fechar-modal="modal-privacidade"
+          >
+            Fechar &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- =========================================================
        MODAL 1: AUTENTICAÇÃO (USER & PIN)
@@ -500,6 +847,39 @@
         ></div>
       </div>
     </div>
+
+    <!-- Script Simples para Controlar a Abertura/Fechamento das Modais Legais -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Abrir modal ao clicar no link do rodapé
+        document.querySelectorAll("[data-abrir-modal]").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const modalId = link.getAttribute("data-abrir-modal");
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.add("ativo");
+          });
+        });
+
+        // Fechar modal ao clicar no X ou em botões de fechar
+        document.querySelectorAll("[data-fechar-modal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const modalId = btn.getAttribute("data-fechar-modal");
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.remove("ativo");
+          });
+        });
+
+        // Fechar clicando fora da caixa (no fundo escuro)
+        document.querySelectorAll(".modal-legal-overlay").forEach((overlay) => {
+          overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) {
+              overlay.classList.remove("ativo");
+            }
+          });
+        });
+      });
+    </script>
 
     <!-- Scripts -->
     <script src="js/toast.js"></script>

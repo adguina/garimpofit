@@ -1,5 +1,5 @@
 /**
- * Motor Principal da Vitrine: Carregamento, Filtros Combinados, Galeria, Paginação e Lightbox
+- Motor Principal da Vitrine: Carregamento, Filtros Combinados, Galeria, Paginação e Lightbox
  */
 document.addEventListener("DOMContentLoaded", () => {
   initVitrine();
@@ -225,12 +225,13 @@ function ativarInteracaoGaleria() {
   });
 }
 
-// --- LÓGICA DO LIGHTBOX (MODAL DE ZOOM E NAVEGAÇÃO) ---
+// --- LÓGICA DO LIGHTBOX (MODAL DE ZOOM E NAVEGAÇÃO COM TOUCH/SWIPE) ---
 function initLightbox() {
   const modal = document.getElementById("modal-lightbox");
   const btnFechar = document.getElementById("fechar-lightbox");
   const btnAnt = document.getElementById("btn-lightbox-ant");
   const btnProx = document.getElementById("btn-lightbox-prox");
+  const imgPrincipal = document.getElementById("lightbox-img-principal");
 
   if (!modal) return;
 
@@ -264,6 +265,41 @@ function initLightbox() {
         indiceFotoAtual < fotosAtuais.length - 1 ? indiceFotoAtual + 1 : 0;
       atualizarLightboxVisual();
     });
+  }
+
+  // --- SUPORTE A GESTO DE ARRASTAR (SWIPE / TOUCH) NO CELULAR ---
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  if (imgPrincipal) {
+    imgPrincipal.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true },
+    );
+
+    imgPrincipal.addEventListener(
+      "touchend",
+      (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        tratarSwipeLightbox();
+      },
+      { passive: true },
+    );
+  }
+
+  function tratarSwipeLightbox() {
+    const limiteSwipe = 50; // Mínimo de pixels para considerar o gesto
+    if (touchEndX < touchStartX - limiteSwipe) {
+      // Arrastou para a esquerda -> Próxima foto
+      if (btnProx) btnProx.click();
+    }
+    if (touchEndX > touchStartX + limiteSwipe) {
+      // Arrastou para a direita -> Foto anterior
+      if (btnAnt) btnAnt.click();
+    }
   }
 }
 
