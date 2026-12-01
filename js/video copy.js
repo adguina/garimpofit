@@ -99,7 +99,8 @@ async function initVideosDinamicos() {
     return listaDeVideos[indiceAtual];
   }
 
-  function carregarProximaMidia() {
+  // Função que executa o próximo vídeo da lista
+  function reproduzirProximoVideoReal() {
     if (temporizador) {
       clearTimeout(temporizador);
       temporizador = null;
@@ -146,10 +147,10 @@ async function initVideosDinamicos() {
       });
     }
 
-    // Quando o vídeo termina inteiro, passa para o próximo item
+    // Quando o vídeo termina inteiro, chama o fallback (imagem por 2s)
     videoPlayer.onended = () => {
       tentativasErro = 0;
-      carregarProximaMidia();
+      exibirFallback();
     };
 
     videoPlayer.onerror = () => {
@@ -160,7 +161,7 @@ async function initVideosDinamicos() {
   function tratarErroVideo() {
     tentativasErro++;
     if (tentativasErro <= listaDeVideos.length) {
-      carregarProximaMidia();
+      reproduzirProximoVideoReal();
     } else {
       exibirFallback();
     }
@@ -187,13 +188,13 @@ async function initVideosDinamicos() {
     videoPlayer.style.display = "none";
     imgFallback.style.display = "block";
 
-    // Imagem estática fica exatamente 2 segundos e chama a próxima mídia
+    // Imagem estática fica exatamente 2 segundos e chama o próximo vídeo
     if (temporizador) clearTimeout(temporizador);
     temporizador = setTimeout(() => {
-      carregarProximaMidia();
+      reproduzirProximoVideoReal();
     }, 2000);
   }
 
-  // Inicializa o ciclo
-  carregarProximaMidia();
+  // Inicializa o ciclo chamando o primeiro vídeo
+  reproduzirProximoVideoReal();
 }

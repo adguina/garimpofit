@@ -11,7 +11,7 @@
     />
     <!-- Estilos Separados das Modais Legais -->
     <link rel="stylesheet" href="css/modais-legais.css" />
-    <title>Vitrine de Ofertas</title>
+    <title>Garimpo Fit - Vitrine de Ofertas</title>
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/modal.css" />
@@ -21,7 +21,7 @@
     <!-- Contentor de Notificações Modernas (Toasts) -->
     <div id="toast-container" class="toast-container"></div>
 
-    <!-- Cabeçalho -->
+    <!-- Cabeçalho Atualizado com o Menu (Home, Promoções, Dicas) -->
     <header class="top-header">
       <div class="container header-content">
         <a href="index.html" class="logo-link">
@@ -34,19 +34,22 @@
               this.nextElementSibling.style.display = 'inline-block';
             "
           />
-          <span class="logo-fallback" style="display: none"
-            >VITRINE STORE - Compras 100% Seguras links de afiliados ML e
-            SHOPEE</span
-          >
+          <span class="logo-fallback" style="display: none">GARIMPO FIT</span>
         </a>
+
+        <!-- Menu Superior (Estilo Referência) -->
+        <nav class="top-nav-menu">
+          <a href="index.html" class="nav-link active">HOME</a>
+          <a href="#carousel-section" class="nav-link">PROMOÇÕES</a>
+          <a href="#video-link-container" class="nav-link">DICAS</a>
+        </nav>
+
         <div class="header-actions">
-          <span class="badge-ofertas">Ofertas Selecionadas</span>
           <!-- Botão simples de acesso ao painel admin local -->
           <a
             href="admin.html"
             class="btn-admin-nav"
             style="
-              margin-left: 15px;
               padding: 6px 12px;
               background: #2563eb;
               color: #fff;
@@ -70,7 +73,7 @@
           class="img-folder"
           onerror="
             this.src =
-              'https://placehold.co/1200x320/4f46e5/ffffff?text=BANNER+PRINCIPAL+(imgsistema/imgfolder.png)'
+              'https://placehold.co/1200x320/12141c/facc15?text=GARIMPO+FIT+-+BANNER+PRINCIPAL'
           "
         />
       </section>
@@ -863,7 +866,7 @@
           />
         </div>
 
-        <!-- Botões de Navegação (Anterior / Próxima) -->
+        <!-- Botões de Navigation (Anterior / Próxima) -->
         <div
           style="
             display: flex;
@@ -903,7 +906,7 @@
       </div>
     </div>
 
-    <!-- Script Simples para Controlar a Abertura/Fechamento das Modais Legais -->
+    <!-- Script para Controlar Modais e Menu Superior -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         // Abrir modal ao clicar no link do rodapé

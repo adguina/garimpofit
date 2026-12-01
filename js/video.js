@@ -84,6 +84,9 @@ async function initVideosDinamicos() {
     console.warn("Usando lista padrão interna (fetch bloqueado localmente).");
   }
 
+  // Define o caminho da imagem de fallback imediatamente para evitar ícone quebrado
+  imgFallback.src = fallbackConfig.imagem;
+
   // Pré-carrega a imagem de fallback
   const imagemPreload = new Image();
   imagemPreload.src = fallbackConfig.imagem;
@@ -179,9 +182,8 @@ async function initVideosDinamicos() {
     linkContainer.href = fallbackConfig.link || "#";
     linkContainer.title = textoTooltipFallback;
 
-    if (!imgFallback.src || imgFallback.src === window.location.href) {
-      imgFallback.src = fallbackConfig.imagem;
-    }
+    // Garante que o src está sempre atualizado com o valor correto
+    imgFallback.src = fallbackConfig.imagem;
 
     // Pausa o vídeo, oculta ele e mostra a imagem estática de fallback
     videoPlayer.pause();
