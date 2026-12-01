@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/modal.css" />
+    <link rel="stylesheet" href="css/video.css" />
   </head>
   <body>
     <!-- Contentor de Notificações Modernas (Toasts) -->
@@ -130,7 +131,7 @@
           <span class="redes-titulo">🔥 ACOMPANHE NOSSAS REDES:</span>
           <div class="redes-links-grupo">
             <a
-              href="https://www.youtube.com/@SeuCanal"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="rede-btn youtube"
@@ -139,7 +140,7 @@
               <span>YouTube</span>
             </a>
             <a
-              href="https://www.instagram.com/SeuPerfil"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="rede-btn instagram"
@@ -148,7 +149,7 @@
               <span>Instagram</span>
             </a>
             <a
-              href="https://www.facebook.com/SuaPagina"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="rede-btn facebook"
@@ -157,7 +158,7 @@
               <span>Facebook</span>
             </a>
             <a
-              href="https://whatsapp.com/channel/SeuCanal"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="rede-btn whatsapp"
@@ -169,25 +170,79 @@
         </div>
       </div>
 
-      <!-- Grade de Produtos (Vitrine) -->
-      <section class="products-section">
-        <div class="products-grid" id="products-grid">
-          <!-- Cards renderizados via app.js -->
-        </div>
-        <div id="empty-state" class="empty-state" style="display: none">
-          <p>Nenhum produto encontrado para os filtros selecionados.</p>
-        </div>
-      </section>
+      <!-- Vitrine de Produtos com Largura Completa (Livre) -->
+      <div class="coluna-produtos-principal">
+        <!-- Grade de Produtos (Vitrine) -->
+        <section class="products-section">
+          <div class="products-grid" id="products-grid">
+            <!-- Cards renderizados via app.js -->
+          </div>
+          <div id="empty-state" class="empty-state" style="display: none">
+            <p>Nenhum produto encontrado para os filtros selecionados.</p>
+          </div>
+        </section>
 
-      <!-- Paginação Dinâmica -->
-      <nav
-        class="pagination-nav"
-        id="pagination-nav"
-        aria-label="Navegação de páginas"
-      >
-        <!-- Botões gerados via app.js -->
-      </nav>
+        <!-- Paginação Dinâmica -->
+        <nav
+          class="pagination-nav"
+          id="pagination-nav"
+          aria-label="Navegação de páginas"
+        >
+          <!-- Botões gerados via app.js -->
+        </nav>
+      </div>
     </main>
+
+    <!-- Bloco de Vídeos Dinâmicos Isolado (Flutuando na Lateral Direita no Desktop e abaixo no Mobile) -->
+    <aside class="video-lateral-sidebar">
+      <div class="video-widget-box">
+        <h3 class="video-widget-titulo">🔥 Dicas & Achados Fit</h3>
+        <div class="video-player-wrapper" style="position: relative">
+          <!-- Botão de Som Flutuante -->
+          <button
+            type="button"
+            id="btn-som-toggle"
+            class="btn-som-toggle"
+            title="Ativar / Desativar Som"
+          >
+            <i id="icone-som" class="fas fa-volume-mute"></i>
+          </button>
+
+          <!-- Link fixo envolvendo a mídia e o tooltip dinâmico -->
+          <a
+            id="video-link-container"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="video-link-overlay"
+            title="Clique para conferir a oferta"
+          >
+            <!-- Elemento de Vídeo Fixo (nunca é recriado, evita tela preta) -->
+            <video
+              id="vitrine-video-player"
+              muted
+              playsinline
+              autoplay
+              class="video-element"
+            >
+              Seu navegador não suporta vídeos.
+            </video>
+            <!-- Elemento de Imagem Fixo para o fallback (visível por 2 segundos) -->
+            <img
+              id="vitrine-img-fallback"
+              src=""
+              alt="Dica Garimpo Fit"
+              class="video-element"
+              style="display: none; object-fit: cover"
+            />
+          </a>
+        </div>
+        <!-- Legenda dinâmica controlada pelo JSON -->
+        <p id="video-widget-legenda" class="video-widget-legenda">
+          Assista aos melhores garimpos em vídeo!
+        </p>
+      </div>
+    </aside>
 
     <!-- Rodapé com Menu Legal Discreto e link "guina" -->
     <footer class="main-footer">
@@ -259,7 +314,7 @@
           <span class="modal-redes-titulo">🔥 Acompanhe nossas redes:</span>
           <div class="modal-redes-botoes">
             <a
-              href="https://www.youtube.com/@SeuCanal"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -267,7 +322,7 @@
               <i class="fab fa-youtube"></i> YouTube
             </a>
             <a
-              href="https://www.instagram.com/SeuPerfil"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -275,7 +330,7 @@
               <i class="fab fa-instagram"></i> Instagram
             </a>
             <a
-              href="https://www.facebook.com/SuaPagina"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -283,7 +338,7 @@
               <i class="fab fa-facebook"></i> Facebook
             </a>
             <a
-              href="https://whatsapp.com/channel/SeuCanal"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -353,7 +408,7 @@
           <span class="modal-redes-titulo">🔥 Acompanhe nossas redes:</span>
           <div class="modal-redes-botoes">
             <a
-              href="https://www.youtube.com/@SeuCanal"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -361,7 +416,7 @@
               <i class="fab fa-youtube"></i> YouTube
             </a>
             <a
-              href="https://www.instagram.com/SeuPerfil"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -369,7 +424,7 @@
               <i class="fab fa-instagram"></i> Instagram
             </a>
             <a
-              href="https://www.facebook.com/SuaPagina"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -377,7 +432,7 @@
               <i class="fab fa-facebook"></i> Facebook
             </a>
             <a
-              href="https://whatsapp.com/channel/SeuCanal"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -446,7 +501,7 @@
           <span class="modal-redes-titulo">🔥 Acompanhe nossas redes:</span>
           <div class="modal-redes-botoes">
             <a
-              href="https://www.youtube.com/@SeuCanal"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -454,7 +509,7 @@
               <i class="fab fa-youtube"></i> YouTube
             </a>
             <a
-              href="https://www.instagram.com/SeuPerfil"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -462,7 +517,7 @@
               <i class="fab fa-instagram"></i> Instagram
             </a>
             <a
-              href="https://www.facebook.com/SuaPagina"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -470,7 +525,7 @@
               <i class="fab fa-facebook"></i> Facebook
             </a>
             <a
-              href="whatsapp.com/channel/SeuCanal"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="modal-rede-btn"
@@ -886,5 +941,7 @@
     <script src="js/carousel.js"></script>
     <script src="js/app.js"></script>
     <script src="js/admin.js"></script>
+    <script src="js/video.js"></script>
+    <script src="js/redes.js"></script>
   </body>
 </html>

@@ -1,0 +1,28 @@
+{
+  "videos": [
+    {
+      "arquivo": "video/video1.mp4",
+      "link": "https://youtu.be/5By6FdayysA",
+      "titulo": "Confira este Documentario!",
+      "legenda": "Chernobyl: A história sombria que tentaram esconder"
+    },
+    {
+      "arquivo": "video/video2.mp4",
+      "link": "https://youtube.com/shorts/-_AQqTSc0U8?feature=share",
+      "titulo": "Conheca historia Titanic",
+      "legenda": "No nosso canal de aventuras"
+    },
+    {
+      "arquivo": "video/video3.mp4",
+      "link": "https://mercadolivre.com/seu-link-3",
+      "titulo": "Oferta relâmpago Garimpo Fit!",
+      "legenda": "Garanta já o seu kit completo!"
+    }
+  ],
+  "fallback": {
+    "imagem": "video/image1.png",
+    "link": "https://meli.la/1secwAy",
+    "titulo": "Sua compra no ML",
+    "legenda": "Clique na imagem pra comprar"
+  }
+}
