@@ -1,11 +1,5 @@
 [
   {
-    "slot": "puimg1",
-    "titulo": "Acesse 👉 CANAL YOUTUBE GUINA",
-    "link": "https://www.youtube.com/channel/UCvaAQ-nRW8shPWPPUnsEovw",
-    "extensao": "png"
-  },
-  {
     "slot": "puimg3",
     "titulo": "Click aqui 👉  ENERGÉTICO  MONSTER",
     "link": "https://s.shopee.com.br/60Ta1WP2FY",
@@ -21,6 +15,12 @@
     "slot": "puimg4",
     "titulo": "Click aqui 👉  TENIS ACADEMIA ARMOUR",
     "link": "https://s.shopee.com.br/70M7Et9JuU",
+    "extensao": "jpeg"
+  },
+  {
+    "slot": "puimg1",
+    "titulo": "GUMMY G3 TURBO CAFEÍNA PRÉ TREINO",
+    "link": "https://meli.la/28vdu9N",
     "extensao": "jpeg"
   }
 ]

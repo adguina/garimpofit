@@ -40,33 +40,39 @@ async function initVideosDinamicos() {
     });
   }
 
-  // Lista padrão de segurança caso o JSON não carregue
+  // Lista padrão de segurança com todos os vídeos disponíveis (suporta quantos você quiser)
   let listaDeVideos = [
     {
       arquivo: "video/video1.mp4",
-      link: "#",
-      titulo: "Clique para conferir a oferta",
-      legenda: "Assista aos melhores garimpos em vídeo!",
+      link: "https://youtu.be/5By6FdayysA",
+      titulo: "Confira este Documentario!",
+      legenda: "Chernobyl: A história sombria que tentaram esconder",
     },
     {
       arquivo: "video/video2.mp4",
-      link: "#",
-      titulo: "Clique para conferir a oferta",
-      legenda: "Assista aos melhores garimpos em vídeo!",
+      link: "https://youtube.com/shorts/-_AQqTSc0U8?feature=share",
+      titulo: "Conheca historia Titanic",
+      legenda: "No nosso canal de aventuras",
     },
     {
       arquivo: "video/video3.mp4",
-      link: "#",
-      titulo: "Clique para conferir a oferta",
-      legenda: "Assista aos melhores garimpos em vídeo!",
+      link: "https://meli.la/1bJvoQg",
+      titulo: "Tênis Asics Revelation Corrida Caminhada Treino Barato Full",
+      legenda: "Garanta já o seu !",
+    },
+    {
+      arquivo: "video/video4.mp4",
+      link: "https://meli.la/1eWdwRQ",
+      titulo: "Smartwatch Garmin Forerunner 165 Branco Com GPS e Tela AMOLED",
+      legenda: "Garanta já o seu !",
     },
   ];
 
   let fallbackConfig = {
-    imagem: "video/imgvideo.png",
-    link: "#",
-    titulo: "Clique para conferir a oferta",
-    legenda: "Assista aos melhores garimpos em vídeo!",
+    imagem: "video/image1.png",
+    link: "https://meli.la/1secwAy",
+    titulo: "Sua compra no ML",
+    legenda: "Clique na imagem pra comprar",
   };
 
   try {
@@ -163,11 +169,11 @@ async function initVideosDinamicos() {
 
   function tratarErroVideo() {
     tentativasErro++;
-    if (tentativasErro <= listaDeVideos.length) {
-      reproduzirProximoVideoReal();
-    } else {
-      exibirFallback();
+    // Reseta o contador se testar todos, evitando travamento perpétuo
+    if (tentativasErro > listaDeVideos.length) {
+      tentativasErro = 0;
     }
+    reproduzirProximoVideoReal();
   }
 
   function exibirFallback() {
