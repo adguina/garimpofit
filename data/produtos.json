@@ -1,10 +1,20 @@
 [
   {
+    "id": "JYG5YF-A41J",
+    "nome": "KIT 3 BERMUDA MASCULINA POLIÉSTER PRA ACADEMIA CAMINHADA",
+    "preco": 43.49,
+    "categoria": "ROUPAS",
+    "linkVenda": "https://meli.la/2ykqBiH",
+    "parceiro": "ML",
+    "extensaoImg": "webp"
+  },
+  {
     "id": "JYG5YF-18SW",
     "nome": "GUMMY COLÁGENO VERISOL UVA 2,5G PEPTÍDEOS C/ 60 NATURAL SLIM",
     "preco": 77.97,
     "categoria": "SUPLEMENTO",
     "linkVenda": "https://meli.la/1rFt4mw",
+    "parceiro": "ML",
     "extensaoImg": "webp"
   },
   {
@@ -13,6 +23,7 @@
     "preco": 26.97,
     "categoria": "ACESSÓRIOS",
     "linkVenda": "https://s.shopee.com.br/114uBvh4ED",
+    "parceiro": "SH",
     "extensaoImg": "webp"
   },
   {
@@ -21,14 +32,16 @@
     "preco": 67.41,
     "categoria": "SUPLEMENTO",
     "linkVenda": "https://s.shopee.com.br/8KrUuRCVU3",
+    "parceiro": "SH",
     "extensaoImg": "webp"
   },
   {
     "id": "JYG5YF-YE71",
-    "nome": "KIT 3 BERMUDA MASCULINA TACTEL COM ELASTANO ACADEMIA TREINO KIT 3 BERMUDA MASCULINA TACTEL COM ELASTANO ACADEMIA TREINO KIT 3 BERMUDA MASCULINA TACTEL COM ELASTANO ACADEMIA TREINO KIT 3 BERMUDA MASCULINA TACTEL COM ELASTANO ACADEMIA TREINO KIT 3 BERMUDA MASCULINA TACTEL COM ELASTANO ACADEMIA TREINO 2 KIT 3 BERMUDA MASCULINA TACTEL COM ELASTANO ACADEMIA TREINO NOVO  |  +10 MIL VENDIDOS KIT 3 BERMUDA MASCULINA TACTEL COM ELASTANO ACADEMIA TREINO",
+    "nome": "KIT 3 BERMUDA MASCULINA TACTEL COM ELASTANO ACADEMIA TREINO",
     "preco": 74.04,
     "categoria": "ROUPAS",
     "linkVenda": "https://meli.la/12DF2ni",
+    "parceiro": "ML",
     "extensaoImg": "webp"
   },
   {
@@ -37,6 +50,7 @@
     "preco": 63.97,
     "categoria": "ROUPAS",
     "linkVenda": "https://meli.la/2nfiJh5",
+    "parceiro": "ML",
     "extensaoImg": "webp"
   },
   {
@@ -45,14 +59,16 @@
     "preco": 85.42,
     "categoria": "SUPLEMENTO",
     "linkVenda": "https://s.shopee.com.br/1qe19SoJos",
+    "parceiro": "SH",
     "extensaoImg": "webp"
   },
   {
     "id": "JYG5YF-KLG1",
-    "nome": "WHEY PROTEIN HYPER WHEY 900G CHOCOLATE - PROFIT LABORATÓRIOSWHEY PROTEIN HYPER WHEY 900G CHOCOLATE - PROFIT LABORATÓRIOS WHEY PROTEIN HYPER WHEY 900G CHOCOLATE - PROFIT LABORATÓRIOS  ACESSE A LOJA OFICIAL DE PROFIT LABORATÓRIOS   NOVO  |  +1000 VENDIDOS WHEY PROTEIN HYPER WHEY 900G CHOCOLATE",
+    "nome": "WHEY PROTEIN HYPER WHEY 900G CHOCOLATE - PROFIT LABORATÓRIOS",
     "preco": 45.5,
     "categoria": "SUPLEMENTO",
     "linkVenda": "https://meli.la/1Ni4X3W",
+    "parceiro": "ML",
     "extensaoImg": "webp"
   }
 ]

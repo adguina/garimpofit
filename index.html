@@ -661,6 +661,96 @@
             </div>
           </div>
 
+          <!-- Seleção do Parceiro (Ícone e Plataforma) -->
+          <div class="form-row">
+            <div class="form-group col-12">
+              <label>Parceiro / Plataforma de Afiliado *</label>
+              <div
+                style="
+                  display: flex;
+                  gap: 20px;
+                  align-items: center;
+                  margin-top: 8px;
+                "
+              >
+                <label
+                  style="
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                  "
+                  title="ML - Mercado Livre"
+                >
+                  <input
+                    type="radio"
+                    name="prod-parceiro"
+                    value="ML"
+                    required
+                  />
+                  <img
+                    src="imgparc/ML.png"
+                    alt="Mercado Livre"
+                    style="
+                      width: 24px;
+                      height: 24px;
+                      border-radius: 50%;
+                      object-fit: cover;
+                    "
+                    onerror="this.style.display = 'none'"
+                  />
+                  Mercado Livre (ML)
+                </label>
+                <label
+                  style="
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                  "
+                  title="SH - Shopee"
+                >
+                  <input type="radio" name="prod-parceiro" value="SH" />
+                  <img
+                    src="imgparc/SH.png"
+                    alt="Shopee"
+                    style="
+                      width: 24px;
+                      height: 24px;
+                      border-radius: 50%;
+                      object-fit: cover;
+                    "
+                    onerror="this.style.display = 'none'"
+                  />
+                  Shopee (SH)
+                </label>
+                <label
+                  style="
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                  "
+                  title="OU - Outros"
+                >
+                  <input type="radio" name="prod-parceiro" value="OU" />
+                  <img
+                    src="imgparc/OU.png"
+                    alt="Outros"
+                    style="
+                      width: 24px;
+                      height: 24px;
+                      border-radius: 50%;
+                      object-fit: cover;
+                    "
+                    onerror="this.style.display = 'none'"
+                  />
+                  Outros (OU)
+                </label>
+              </div>
+            </div>
+          </div>
+
           <div class="form-row">
             <div class="form-group col-4">
               <label for="prod-categoria">Categoria *</label>

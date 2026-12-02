@@ -1,5 +1,5 @@
 /**
- * Painel Administrativo - Garimpo Fit
+- Painel Administrativo - Garimpo Fit
  */
 document.addEventListener("DOMContentLoaded", () => {
   initAdminSystem();
@@ -147,7 +147,7 @@ async function initAdminSystem() {
     });
   }
 
-  // Submissão de Produtos (Com proteção contra ID duplicado em novos cadastros)
+  // Submissão de Produtos (Com suporte ao Parceiro ML, SH, OU)
   const formProduto = document.getElementById("form-produto");
   if (formProduto) {
     formProduto.addEventListener("submit", async (e) => {
@@ -160,6 +160,13 @@ async function initAdminSystem() {
       const preco = parseFloat(document.getElementById("prod-preco").value);
       const categoria = document.getElementById("prod-categoria").value;
       const linkVenda = document.getElementById("prod-link").value.trim();
+
+      // Captura o parceiro selecionado nos radio buttons
+      const radioParceiro = document.querySelector(
+        'input[name="prod-parceiro"]:checked',
+      );
+      const parceiro = radioParceiro ? radioParceiro.value : "OU";
+
       const filesInput = document.getElementById("prod-fotos");
 
       if (!id || !nome || isNaN(preco) || !categoria) {
@@ -232,6 +239,7 @@ async function initAdminSystem() {
           preco,
           categoria,
           linkVenda,
+          parceiro, // Salva o parceiro (ML, SH ou OU)
           extensaoImg: primeiraExt,
         };
 
@@ -452,6 +460,15 @@ window.carregarProdutoParaEdicao = function (id) {
   document.getElementById("prod-categoria").value = produto.categoria;
   document.getElementById("prod-link").value = produto.linkVenda || "";
 
+  // Seleciona o radio button correspondente ao parceiro salvo (ML, SH ou OU)
+  const parceiroSalvo = produto.parceiro || "OU";
+  const radioEl = document.querySelector(
+    `input[name="prod-parceiro"][value="${parceiroSalvo}"]`,
+  );
+  if (radioEl) {
+    radioEl.checked = true;
+  }
+
   showToast(
     `Modo edição: ${id}. Selecione as 3 fotos novamente e salve.`,
     "info",
@@ -577,7 +594,6 @@ window.excluirBannerAdmin = async function (slot) {
 
     pubs = pubs.filter((p) => p.slot !== slot);
 
-    const resJson = applyFetchPubJson(pubs);
     const resJsonFetch = await fetch(`${API_BASE_URL}/api/salvar-pub-json`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -592,10 +608,6 @@ window.excluirBannerAdmin = async function (slot) {
     showToast("Erro ao excluir banner no servidor.", "error");
   }
 };
-
-function applyFetchPubJson(pubs) {
-  return pubs;
-}
 
 function converterArquivoParaBase64(file) {
   return new Promise((resolve, reject) => {

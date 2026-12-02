@@ -147,6 +147,20 @@ function renderizarProdutos() {
       });
       const fallbackPlaceholder = `https://placehold.co/300x300/f1f5f9/64748b?text=ID+${prod.id}`;
 
+      // Configuração dinâmica do parceiro (ML, SH ou OU) e seu respectivo Tooltip
+      const parceiroKey = (prod.parceiro || "OU").toUpperCase();
+      let parceiroNomeCompleto = "Outros";
+      if (parceiroKey === "ML") parceiroNomeCompleto = "Mercado Livre";
+      if (parceiroKey === "SH") parceiroNomeCompleto = "Shopee";
+
+      const iconeParceiroHtml = `
+        <img src="imgparc/${parceiroKey}.png" 
+             alt="${parceiroKey}" 
+             title="${parceiroKey} - ${parceiroNomeCompleto}" 
+             class="product-partner-icon"
+             onerror="this.style.display='none'">
+      `;
+
       return `
       <article class="product-card" data-id="${prod.id}">
         <div class="product-gallery">
@@ -170,6 +184,13 @@ function renderizarProdutos() {
           <span class="product-category">${prod.categoria || "GERAL"}</span>
           <h3 class="product-title" title="${prod.nome}">${prod.nome}</h3>
           <div class="product-price">${precoFormatado}</div>
+          
+          <!-- Aviso de preço alterável + Ícone redondo do parceiro com Tooltip -->
+          <div style="font-size: 0.65rem; color: #94a3b8; margin-bottom: 8px; display: flex; align-items: center; flex-wrap: wrap;">
+            <span>*Preço sujeito a alteração no site parceiro</span>
+            ${iconeParceiroHtml}
+          </div>
+
           <a href="${prod.linkVenda || "#"}" target="_blank" rel="noopener noreferrer" class="btn-buy">
             Comprar
           </a>
