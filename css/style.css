@@ -649,11 +649,11 @@ a[href*="admin"],
   width: 1px !important;
   height: 1px !important;
   overflow: hidden !important;
-}*/
+}
 
 /* ==========================================================================
    RESPONSIVIDADE GERAL
-   ========================================================================== 
+   ========================================================================== */
 @media (max-width: 1200px) {
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
