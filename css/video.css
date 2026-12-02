@@ -4,7 +4,7 @@
 
 .video-lateral-sidebar {
   position: fixed;
-  top: 350px; /* Alinhado abaixo do topo da página */
+  top: 260px; /* Alinhado abaixo do topo da página */
   right: 80px; /* Colado na borda direita da tela */
   width: 270px; /* Largura compacta e ideal */
   z-index: 99; /* Fica acima dos elementos de fundo */

@@ -1,0 +1,195 @@
+/* ==========================================================================
+   ESTILOS DOS PAINÉIS DA LATERAL ESQUERDA (GARIMPO FIT) - FORÇADO E BLINDADO
+   ========================================================================== */
+
+/* Layout Principal em Grid (Sidebar Esquerda + Conteúdo Principal no PC) */
+@media (min-width: 1151px) {
+  main.container.main-content {
+    display: grid !important;
+    grid-template-columns: 360px 1fr !important;
+    gap: 20px !important;
+    align-items: start !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* Container da Barra Lateral Esquerda (Comportamento Mobile / Padrão) */
+.sidebar-esquerda {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+@media (min-width: 1151px) {
+  .sidebar-esquerda {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 200px; /* Fixo ao rolar a página no PC */
+    align-self: start;
+    margin-top: 0;
+  }
+}
+
+/* No celular / telas menores que 1150px (mesmo ponto de corte do vídeo):
+   A barra lateral vai para o fluxo normal centralizada abaixo do conteúdo */
+@media (max-width: 1150px) {
+  .sidebar-esquerda {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 320px;
+    margin: 30px auto 0 auto;
+  }
+}
+
+/* Caixa de cada Painel */
+.painel-lateral-card {
+  background: #1e293b !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid #334155 !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+/* Cabeçalho do Painel */
+.painel-lateral-header {
+  background: #0f172a !important;
+  color: #facc15 !important;
+  font-size: 0.8rem !important;
+  font-weight: bold !important;
+  padding: 10px 15px !important;
+  text-align: center !important;
+  letter-spacing: 1px !important;
+  border-bottom: 1px solid #334155 !important;
+  text-transform: uppercase !important;
+}
+
+/* ==========================================================================
+   ALTURAS E CORPO DOS PAINÉIS
+   ========================================================================== */
+
+/* 1. Painel Superior (Nossas Redes) */
+.sidebar-esquerda .painel-lateral-card:nth-child(1) .painel-lateral-body {
+  position: relative !important;
+  height: 120px !important;
+  min-height: 120px !important;
+  display: block !important;
+  background: #0f172a !important;
+  overflow: hidden !important;
+}
+
+/* 2. Painel Inferior (Destaques Fit) */
+.sidebar-esquerda .painel-lateral-card:nth-child(2) .painel-lateral-body {
+  position: relative !important;
+  height: 480px !important;
+  min-height: 480px !important;
+  display: block !important;
+  background: #0f172a !important;
+  overflow: hidden !important;
+}
+
+/* ==========================================================================
+   ESTILOS DOS ITENS DO SLIDE (GARANTINDO VISIBILIDADE)
+   ========================================================================== */
+
+.sidebar-esquerda .painel-slide-item {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition:
+    opacity 0.6s ease-in-out,
+    transform 0.6s ease-in-out !important;
+  text-decoration: none !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+}
+
+/* Estado Ativo (Visível) */
+.sidebar-esquerda .painel-slide-item.ativo {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+}
+
+/* Efeito Específico do Painel Inferior (Álbum Antigo) */
+.sidebar-esquerda .painel-lateral-card:nth-child(2) .painel-slide-item {
+  transform: translateY(100%) !important;
+}
+
+.sidebar-esquerda .painel-lateral-card:nth-child(2) .painel-slide-item.ativo {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+}
+
+.sidebar-esquerda .painel-lateral-card:nth-child(2) .painel-slide-item.saindo {
+  opacity: 0 !important;
+  transform: translateY(-100%) !important;
+}
+
+/* Imagens e Textos Internos */
+.sidebar-esquerda .painel-lateral-card:nth-child(1) .painel-slide-item img {
+  max-width: 100% !important;
+  max-height: 80px !important;
+  object-fit: contain !important;
+}
+
+.sidebar-esquerda .painel-lateral-card:nth-child(2) .painel-slide-item img {
+  max-width: 100% !important;
+  max-height: 320px !important;
+  object-fit: contain !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  padding: 4px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+.painel-produto-nome {
+  color: #f8fafc !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  margin-top: 10px !important;
+  text-align: center !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+}
+
+.painel-produto-preco {
+  color: #22c55e !important;
+  font-size: 0.95rem !important;
+  font-weight: bold !important;
+  margin-top: 6px !important;
+}
+
+/* Força a barra lateral a ir para baixo no celular via CSS (sem mexer no HTML) */
+@media (max-width: 1150px) {
+  main.container.main-content {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .coluna-produtos-principal {
+    order: 1 !important;
+  }
+
+  .sidebar-esquerda {
+    order: 2 !important;
+  }
+}
