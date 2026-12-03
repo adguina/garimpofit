@@ -2,12 +2,19 @@
    ESTILOS DO BLOCO DE VÍDEO LATERAL / INFERIOR (FORMATO 9:16)
    ========================================================================== */
 
-.video-lateral-sidebar {
-  position: fixed;
-  top: 260px; /* Alinhado abaixo do topo da página */
-  right: 80px; /* Colado na borda direita da tela */
-  width: 270px; /* Largura compacta e ideal */
-  z-index: 99; /* Fica acima dos elementos de fundo */
+@media (min-width: 1151px) {
+  .video-lateral-sidebar {
+    position: fixed !important;
+    top: 260px !important;
+    /* Posicionamento espelhado ao grid esquerdo: 
+       Calcula exatamente o espaço que sobra à direita do container central de 1400px, 
+       garantindo que ele acompanhe o zoom e nunca invada os produtos. */
+    left: calc(
+      50% + 900px
+    ) !important; /* 700px (metade de 1400px) + 40px de respiro perfeito */
+    width: 270px !important;
+    z-index: 99 !important;
+  }
 }
 
 .video-widget-box {
@@ -112,12 +119,13 @@
   font-size: 14px;
 }
 
-/* Responsividade: No celular, o vídeo deixa de ser fixo e vai para baixo centralizado */
+/* Responsividade: No celular ou telas menores que 1150px, o vídeo deixa de ser fixo e vai para baixo centralizado */
 @media (max-width: 1150px) {
   .video-lateral-sidebar {
     position: static;
     width: 100%;
     max-width: 300px;
     margin: 30px auto 0 auto;
+    left: auto;
   }
 }
