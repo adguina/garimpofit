@@ -10,7 +10,7 @@
        Calcula exatamente o espaço que sobra à direita do container central de 1400px, 
        garantindo que ele acompanhe o zoom e nunca invada os produtos. */
     left: calc(
-      50% + 900px
+      50% + 850px
     ) !important; /* 700px (metade de 1400px) + 40px de respiro perfeito */
     width: 270px !important;
     z-index: 99 !important;
