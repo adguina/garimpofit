@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="favicon/favicon.ico" />
+    <!-- Inclusão do Font Awesome para os ícones das redes sociais -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <!-- Estilos Separados das Modais Legais -->
+    <link rel="stylesheet" href="css/modais-legais.css" />
+    <!-- Estilos dos Painéis da Esquerda -->
+    <link rel="stylesheet" href="css/painelesquerdo.css" />
+    <title>Garimpo Fit - Vitrine de Ofertas</title>
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+    <link rel="stylesheet" href="css/video.css" />
+  </head>
+  <body>
+    <!-- Contentor de Notificações Modernas (Toasts) -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Cabeçalho Atualizado com o Menu (Home, Promoções, Dicas) -->
+    <header class="top-header">
+      <div class="container header-content">
+        <a href="index.html" class="logo-link">
+          <img
+            src="imgsistema/logo.png"
+            alt="Logotipo"
+            class="logo-img"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'inline-block';
+            "
+          />
+          <span class="logo-fallback" style="display: none">GARIMPO FIT</span>
+        </a>
+
+        <!-- Menu Superior (Estilo Referência) -->
+        <nav class="top-nav-menu">
+          <a href="index.html" class="nav-link active">HOME</a>
+          <a href="#carousel-section" class="nav-link">PROMOÇÕES</a>
+          <a href="#video-link-container" class="nav-link">DICAS</a>
+        </nav>
+
+        <div class="header-actions">
+          <!-- Botão simples de acesso ao painel admin local -->
+          <a
+            href="admin.html"
+            class="btn-admin-nav"
+            style="
+              padding: 6px 12px;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 4px;
+              text-decoration: none;
+              font-size: 0.85rem;
+              font-weight: bold;
+            "
+            >Painel Admin</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- BARRA LATERAL ESQUERDA (DOIS PAINÉIS) -->
+      <aside class="sidebar-esquerda">
+        <!-- Painel Superior: Redes Sociais (redes.json) -->
+        <div class="painel-lateral-card">
+          <div class="painel-lateral-header">🔥 NOSSAS REDES</div>
+          <div class="painel-lateral-body" id="container-redes-slide">
+            <!-- Conteúdo rotativo gerado via JS -->
+          </div>
+        </div>
+
+        <!-- Painel Inferior: Produtos Cadastrados (produtos.json / imgvenda) -->
+        <div class="painel-lateral-card">
+          <div class="painel-lateral-header">⭐ DESTAQUES FIT</div>
+          <div class="painel-lateral-body" id="container-produtos-slide">
+            <!-- Foto principal gerada via JS -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Coluna Principal com o restante do conteúdo -->
+      <div class="coluna-produtos-principal">
+        <!-- Banner Principal (Folder) -->
+        <section class="hero-banner">
+          <img
+            src="imgsistema/imgfolder.png"
+            alt="Banner Principal"
+            class="img-folder"
+            onerror="
+              this.src =
+                'https://placehold.co/1200x320/12141c/facc15?text=GARIMPO+FIT+-+BANNER+PRINCIPAL'
+            "
+          />
+        </section>
+
+        <!-- Carrossel de Publicidade (3 visíveis por vez) -->
+        <section class="carousel-section" id="carousel-section">
+          <button
+            type="button"
+            class="carousel-btn prev"
+            id="carousel-prev"
+            aria-label="Anterior"
+          >
+            &#10094;
+          </button>
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="carousel-track">
+              <!-- Preenchido dinamicamente via carousel.js -->
+            </div>
+          </div>
+          <button
+            type="button"
+            class="carousel-btn next"
+            id="carousel-next"
+            aria-label="Próximo"
+          >
+            &#10095;
+          </button>
+        </section>
+
+        <!-- Barra de Busca e Categorias Lado a Lado -->
+        <section class="filter-bar">
+          <div class="search-box">
+            <input
+              type="text"
+              id="input-busca"
+              placeholder="Buscar produtos pelo nome..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="category-box">
+            <select id="select-categoria">
+              <option value="">Todas as categorias</option>
+              <option value="ACESSÓRIOS">ACESSÓRIOS</option>
+              <option value="FERRAMENTAS">FERRAMENTAS</option>
+              <option value="ROUPAS">ROUPAS</option>
+              <option value="BRINQUEDO">BRINQUEDO</option>
+              <option value="PESCA">PESCA</option>
+              <option value="SUPLEMENTO">SUPLEMENTO</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Fita de Destaque - Redes Sociais & Afiliados -->
+        <div class="redes-destaque-container">
+          <div class="redes-destaque-inner">
+            <span class="redes-titulo">🔥 ACOMPANHE NOSSAS REDES:</span>
+            <div class="redes-links-grupo">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rede-btn youtube"
+              >
+                <i class="fab fa-youtube"></i>
+                <span>YouTube</span>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rede-btn instagram"
+              >
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rede-btn facebook"
+              >
+                <i class="fab fa-facebook"></i>
+                <span>Facebook</span>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rede-btn whatsapp"
+              >
+                <i class="fab fa-whatsapp"></i>
+                <span>Canal WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grade de Produtos (Vitrine) -->
+        <section class="products-section">
+          <div class="products-grid" id="products-grid">
+            <!-- Cards renderizados via app.js -->
+          </div>
+          <div id="empty-state" class="empty-state" style="display: none">
+            <p>Nenhum produto encontrado para os filtros selecionados.</p>
+          </div>
+        </section>
+
+        <!-- Paginação Dinâmica -->
+        <nav
+          class="pagination-nav"
+          id="pagination-nav"
+          aria-label="Navegação de páginas"
+        >
+          <!-- Botões gerados via app.js -->
+        </nav>
+      </div>
+    </main>
+
+    <!-- Bloco de Vídeos Dinâmicos Isolado (Flutuando na Lateral Direita no Desktop e abaixo no Mobile) -->
+    <aside class="video-lateral-sidebar">
+      <div class="video-widget-box">
+        <h3 class="video-widget-titulo">👇 Click no Video 👇</h3>
+        <div class="video-player-wrapper" style="position: relative">
+          <!-- Botão de Som Flutuante -->
+          <button
+            type="button"
+            id="btn-som-toggle"
+            class="btn-som-toggle"
+            title="Ativar / Desativar Som"
+          >
+            <i id="icone-som" class="fas fa-volume-mute"></i>
+          </button>
+
+          <!-- Link fixo envolvendo a mídia e o tooltip dinâmico -->
+          <a
+            id="video-link-container"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="video-link-overlay"
+            title="Clique para conferir a oferta"
+          >
+            <!-- Elemento de Vídeo Fixo (nunca é recriado, evita tela preta) -->
+            <video
+              id="vitrine-video-player"
+              muted
+              playsinline
+              autoplay
+              class="video-element"
+            >
+              Seu navegador não suporta vídeos.
+            </video>
+            <!-- Elemento de Imagem Fixo para o fallback (visível por 2 segundos) -->
+            <img
+              id="vitrine-img-fallback"
+              src=""
+              alt="Dica Garimpo Fit"
+              class="video-element"
+              style="display: none; object-fit: cover"
+            />
+          </a>
+        </div>
+        <!-- Legenda dinâmica controlada pelo JSON -->
+        <p id="video-widget-legenda" class="video-widget-legenda">
+          Assista aos melhores garimpos em vídeo!
+        </p>
+      </div>
+    </aside>
+
+    <!-- Rodapé com Menu Legal Discreto e link "guina" -->
+    <footer class="main-footer">
+      <div class="container footer-content-flex">
+        <ul class="footer-menu-discreto">
+          <li><a href="#" data-abrir-modal="modal-sobre">Sobre</a></li>
+          <li><span class="separator">•</span></li>
+          <li>
+            <a href="#" data-abrir-modal="modal-aviso">Aviso de Afiliado</a>
+          </li>
+          <li><span class="separator">•</span></li>
+          <li>
+            <a href="#" data-abrir-modal="modal-privacidade"
+              >Política de Privacidade</a
+            >
+          </li>
+        </ul>
+        <p class="footer-copy">
+          &copy; 2026 Garimpo Fit - Todos os direitos reservados |
+          <a href="#" id="link-admin-guina" class="secret-link">guina</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- ==========================================================================
+       MODAIS LEGAIS (ESTILO CINEMATOGRÁFICO COM FAIXA DE REDES)
+       ========================================================================== -->
+
+    <!-- Modal 1: Sobre Nós -->
+    <div id="modal-sobre" class="modal-legal-overlay" aria-hidden="true">
+      <div class="modal-legal-box">
+        <button
+          type="button"
+          class="modal-legal-close"
+          data-fechar-modal="modal-sobre"
+        >
+          &times;
+        </button>
+
+        <div class="badge-tag-modal"><i class="fas fa-fire"></i> SOBRE NÓS</div>
+        <h2>Conectando ideias e transformando o digital</h2>
+        <p>
+          Criamos conteúdo, inovação e experiências digitais para impulsionar a
+          nossa comunidade. Nosso objetivo é inspirar, conectar e transformar a
+          presença digital de milhares de pessoas todos os dias.
+        </p>
+
+        <div class="modal-cards-grid">
+          <div class="modal-card-item">
+            <div class="modal-card-icon"><i class="fas fa-comments"></i></div>
+            <div class="modal-card-title">+100K</div>
+            <div class="modal-card-desc">Comunidade</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="modal-card-title">Conteúdo Diário</div>
+            <div class="modal-card-desc">Sempre Atualizado</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon"><i class="fas fa-rocket"></i></div>
+            <div class="modal-card-title">Inovação & Qualidade</div>
+            <div class="modal-card-desc">Padrão de Excelência</div>
+          </div>
+        </div>
+
+        <div class="modal-redes-wrapper">
+          <span class="modal-redes-titulo">🔥 Acompanhe nossas redes:</span>
+          <div class="modal-redes-botoes">
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-youtube"></i> YouTube
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-facebook"></i> Facebook
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="modal-footer-action">
+          <button
+            type="button"
+            class="btn-acao-cinematografico"
+            data-fechar-modal="modal-sobre"
+          >
+            Conhecer Projetos &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 2: Aviso de Afiliado -->
+    <div id="modal-aviso" class="modal-legal-overlay" aria-hidden="true">
+      <div class="modal-legal-box">
+        <button
+          type="button"
+          class="modal-legal-close"
+          data-fechar-modal="modal-aviso"
+        >
+          &times;
+        </button>
+
+        <div class="badge-tag-modal">
+          <i class="fas fa-handshake"></i> TRANSPARÊNCIA
+        </div>
+        <h2>Aviso de Afiliado & Monetização</h2>
+        <p>
+          O <strong>Garimpo Fit</strong> participa de programas de afiliados
+          (como Mercado Livre, Shopee e parceiros). Quando você clica em nossos
+          links de indicação e realiza uma compra, podemos receber uma pequena
+          comissão, <strong>sem nenhum custo adicional para você</strong>.
+        </p>
+
+        <div class="modal-cards-grid">
+          <div class="modal-card-item">
+            <div class="modal-card-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="modal-card-title">100% Seguro</div>
+            <div class="modal-card-desc">Links Oficiais</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="modal-card-title">Preço Justo</div>
+            <div class="modal-card-desc">Mesmo Valor Final</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="modal-card-title">Indicações Reais</div>
+            <div class="modal-card-desc">Curadoria Especial</div>
+          </div>
+        </div>
+
+        <div class="modal-redes-wrapper">
+          <span class="modal-redes-titulo">🔥 Acompanhe nossas redes:</span>
+          <div class="modal-redes-botoes">
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-youtube"></i> YouTube
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-facebook"></i> Facebook
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="modal-footer-action">
+          <button
+            type="button"
+            class="btn-acao-cinematografico"
+            data-fechar-modal="modal-aviso"
+          >
+            Entendido &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 3: Política de Privacidade -->
+    <div id="modal-privacidade" class="modal-legal-overlay" aria-hidden="true">
+      <div class="modal-legal-box">
+        <button
+          type="button"
+          class="modal-legal-close"
+          data-fechar-modal="modal-privacidade"
+        >
+          &times;
+        </button>
+
+        <div class="badge-tag-modal">
+          <i class="fas fa-user-shield"></i> LGPD & PRIVACIDADE
+        </div>
+        <h2>Política de Privacidade</h2>
+        <p>
+          A sua privacidade é prioridade para nós. O
+          <strong>Garimpo Fit</strong> preza pela transparência no tratamento de
+          dados e respeita rigorosamente as diretrizes da Lei Geral de Proteção
+          de Dados (LGPD). Não armazenamos informações sensíveis de navegação
+          sem o seu consentimento.
+        </p>
+
+        <div class="modal-cards-grid">
+          <div class="modal-card-item">
+            <div class="modal-card-icon"><i class="fas fa-lock"></i></div>
+            <div class="modal-card-title">Dados Protegidos</div>
+            <div class="modal-card-desc">Sigilo Absoluto</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon">
+              <i class="fas fa-cookie-bite"></i>
+            </div>
+            <div class="modal-card-title">Cookies Básicos</div>
+            <div class="modal-card-desc">Melhor Experiência</div>
+          </div>
+          <div class="modal-card-item">
+            <div class="modal-card-icon"><i class="fas fa-user-check"></i></div>
+            <div class="modal-card-title">Transparência</div>
+            <div class="modal-card-desc">Respeito ao Usuário</div>
+          </div>
+        </div>
+
+        <div class="modal-redes-wrapper">
+          <span class="modal-redes-titulo">🔥 Acompanhe nossas redes:</span>
+          <div class="modal-redes-botoes">
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-youtube"></i> YouTube
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-facebook"></i> Facebook
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-rede-btn"
+            >
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="modal-footer-action">
+          <button
+            type="button"
+            class="btn-acao-cinematografico"
+            data-fechar-modal="modal-privacidade"
+          >
+            Fechar &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+       MODAL 1: AUTENTICAÇÃO (USER & PIN)
+       ========================================================= -->
+    <div id="modal-login" class="modal-overlay" aria-hidden="true">
+      <div class="modal-box modal-sm">
+        <div class="modal-header">
+          <h2>Acesso Restrito</h2>
+          <button type="button" class="modal-close" data-close="modal-login">
+            &times;
+          </button>
+        </div>
+        <form id="form-login" class="modal-body">
+          <div class="form-group">
+            <label for="login-user">Usuário</label>
+            <input
+              type="text"
+              id="login-user"
+              required
+              autocomplete="off"
+              placeholder="Digite o usuário"
+            />
+          </div>
+          <div class="form-group">
+            <label for="login-pin">PIN de Segurança</label>
+            <input
+              type="password"
+              id="login-pin"
+              required
+              placeholder="Digite o PIN"
+            />
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-close="modal-login"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">Entrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================================================
+       MODAL 2: CADASTRO DE PRODUTOS
+       ========================================================= -->
+    <div id="modal-produto" class="modal-overlay" aria-hidden="true">
+      <div class="modal-box modal-lg">
+        <div class="modal-header">
+          <div>
+            <h2>Cadastro de Produto</h2>
+            <small class="subtitle-info"
+              >Total cadastrado: <strong id="contador-produtos">0</strong> / 50
+              produtos</small
+            >
+          </div>
+          <div class="header-modal-actions">
+            <button
+              type="button"
+              id="btn-abrir-publicidade"
+              class="btn-link-modal"
+            >
+              Gerenciar Publicidades (Carrossel)
+            </button>
+            <button
+              type="button"
+              class="modal-close"
+              data-close="modal-produto"
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <form id="form-produto" class="modal-body">
+          <div class="form-row">
+            <div class="form-group col-3">
+              <label for="prod-id">ID Manual *</label>
+              <input
+                type="text"
+                id="prod-id"
+                required
+                placeholder="Ex: 101"
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-group col-6">
+              <label for="prod-nome">Nome do Produto *</label>
+              <input
+                type="text"
+                id="prod-nome"
+                class="input-uppercase"
+                required
+                placeholder="NOME DO PRODUTO"
+              />
+            </div>
+            <div class="form-group col-3">
+              <label for="prod-preco">Preço (R$) *</label>
+              <input
+                type="number"
+                id="prod-preco"
+                step="0.01"
+                min="0.01"
+                required
+                placeholder="0,00"
+              />
+            </div>
+          </div>
+
+          <!-- Seleção do Parceiro (Ícone e Plataforma) -->
+          <div class="form-row">
+            <div class="form-group col-12">
+              <label>Parceiro / Plataforma de Afiliado *</label>
+              <div
+                style="
+                  display: flex;
+                  gap: 20px;
+                  align-items: center;
+                  margin-top: 8px;
+                "
+              >
+                <label
+                  style="
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                  "
+                  title="ML - Mercado Livre"
+                >
+                  <input
+                    type="radio"
+                    name="prod-parceiro"
+                    value="ML"
+                    required
+                  />
+                  <img
+                    src="imgparc/ML.png"
+                    alt="Mercado Livre"
+                    style="
+                      width: 24px;
+                      height: 24px;
+                      border-radius: 50%;
+                      object-fit: cover;
+                    "
+                    onerror="this.style.display = 'none'"
+                  />
+                  Mercado Livre (ML)
+                </label>
+                <label
+                  style="
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                  "
+                  title="SH - Shopee"
+                >
+                  <input type="radio" name="prod-parceiro" value="SH" />
+                  <img
+                    src="imgparc/SH.png"
+                    alt="Shopee"
+                    style="
+                      width: 24px;
+                      height: 24px;
+                      border-radius: 50%;
+                      object-fit: cover;
+                    "
+                    onerror="this.style.display = 'none'"
+                  />
+                  Shopee (SH)
+                </label>
+                <label
+                  style="
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                  "
+                  title="OU - Outros"
+                >
+                  <input type="radio" name="prod-parceiro" value="OU" />
+                  <img
+                    src="imgparc/OU.png"
+                    alt="Outros"
+                    style="
+                      width: 24px;
+                      height: 24px;
+                      border-radius: 50%;
+                      object-fit: cover;
+                    "
+                    onerror="this.style.display = 'none'"
+                  />
+                  Outros (OU)
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-4">
+              <label for="prod-categoria">Categoria *</label>
+              <select id="prod-categoria" class="input-uppercase" required>
+                <option value="">Selecione a categoria...</option>
+                <option value="ACESSÓRIOS">ACESSÓRIOS</option>
+                <option value="FERRAMENTAS">FERRAMENTAS</option>
+                <option value="ROUPAS">ROUPAS</option>
+                <option value="BRINQUEDO">BRINQUEDO</option>
+                <option value="PESCA">PESCA</option>
+                <option value="CASA">CASA</option>
+              </select>
+            </div>
+            <div class="form-group col-8">
+              <label for="prod-link">Link de Venda (Afiliado/Checkout) *</label>
+              <input
+                type="url"
+                id="prod-link"
+                required
+                placeholder="https://..."
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-fotos"
+              >Selecionar as 3 Fotos de uma vez (1ª = Principal, 2ª e 3ª =
+              Miniaturas) *</label
+            >
+            <input
+              type="file"
+              id="prod-fotos"
+              accept="image/*"
+              multiple
+              required
+              class="file-input"
+            />
+            <small class="help-text"
+              >As imagens serão salvas automaticamente como
+              <strong>{ID}-img1</strong>, <strong>{ID}-img2</strong> e
+              <strong>{ID}-img3</strong> na pasta <code>/imgvenda</code>.</small
+            >
+            <div id="preview-fotos-produto" class="preview-fotos-grid"></div>
+          </div>
+
+          <div class="modal-footer space-between">
+            <button
+              type="button"
+              id="btn-exportar-json"
+              class="btn btn-outline"
+            >
+              Sincronizar produtos.json
+            </button>
+            <div class="footer-right-btns">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-close="modal-produto"
+              >
+                Fechar
+              </button>
+              <button type="submit" class="btn btn-success">
+                Salvar Produto
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================================================
+       MODAL 3: CADASTRO DE PUBLICIDADE (puimg1 até puimg10)
+       ========================================================= -->
+    <div id="modal-publicidade" class="modal-overlay" aria-hidden="true">
+      <div class="modal-box modal-md">
+        <div class="modal-header">
+          <div>
+            <h2>Publicidades do Carrossel</h2>
+            <small class="subtitle-info"
+              >Configuração de <code>puimg1</code> até
+              <code>puimg10</code> (pasta <code>/imgsistema</code>)</small
+            >
+          </div>
+          <button
+            type="button"
+            class="modal-close"
+            data-close="modal-publicidade"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form id="form-publicidade" class="modal-body">
+          <div class="form-row">
+            <div class="form-group col-4">
+              <label for="pub-slot">Posição / Arquivo *</label>
+              <select id="pub-slot" required>
+                <option value="puimg1">puimg1 (Banner 1)</option>
+                <option value="puimg2">puimg2 (Banner 2)</option>
+                <option value="puimg3">puimg3 (Banner 3)</option>
+                <option value="puimg4">puimg4 (Banner 4)</option>
+                <option value="puimg5">puimg5 (Banner 5)</option>
+                <option value="puimg6">puimg6 (Banner 6)</option>
+                <option value="puimg7">puimg7 (Banner 7)</option>
+                <option value="puimg8">puimg8 (Banner 8)</option>
+                <option value="puimg9">puimg9 (Banner 9)</option>
+                <option value="puimg10">puimg10 (Banner 10)</option>
+              </select>
+            </div>
+            <div class="form-group col-8">
+              <label for="pub-titulo">Título / Descrição Curta</label>
+              <input
+                type="text"
+                id="pub-titulo"
+                class="input-uppercase"
+                placeholder="Ex: PROMOÇÃO TECH"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pub-link">Link de Destino ao Clicar *</label>
+            <input
+              type="url"
+              id="pub-link"
+              required
+              placeholder="https://..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="pub-foto">Imagem do Banner (Opcional)</label>
+            <input
+              type="file"
+              id="pub-foto"
+              accept="image/*"
+              class="file-input"
+            />
+          </div>
+
+          <div class="pub-list-container">
+            <h4>Banners Configurados:</h4>
+            <ul id="lista-publicidades-ativas" class="pub-list"></ul>
+          </div>
+
+          <div class="modal-footer space-between">
+            <button
+              type="button"
+              id="btn-exportar-pub-json"
+              class="btn btn-outline"
+            >
+              Sincronizar publicidade.json
+            </button>
+            <div class="footer-right-btns">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-close="modal-publicidade"
+              >
+                Voltar
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Salvar Banner
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================================================
+       MODAL 4: LIGHTBOX / ZOOM DE FOTOS (Navegação 3 fotos)
+       ========================================================= -->
+    <div id="modal-lightbox" class="modal-overlay" style="display: none">
+      <div
+        class="modal-box modal-md"
+        style="text-align: center; position: relative"
+      >
+        <button type="button" id="fechar-lightbox" class="modal-close">
+          &times;
+        </button>
+
+        <!-- Imagem Principal Ampliada -->
+        <div
+          style="
+            margin: 15px 0;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <img
+            id="lightbox-img-principal"
+            src=""
+            alt="Zoom do Produto"
+            style="
+              max-width: 100%;
+              max-height: 400px;
+              object-fit: contain;
+              border-radius: 4px;
+            "
+          />
+        </div>
+
+        <!-- Botões de Navegação (Anterior / Próxima) -->
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+          "
+        >
+          <button
+            type="button"
+            id="btn-lightbox-ant"
+            class="btn btn-secondary"
+            style="padding: 6px 15px; cursor: pointer"
+          >
+            &#10094; Anterior
+          </button>
+          <span
+            id="lightbox-contador"
+            style="font-weight: bold; color: #555; font-size: 1.1rem"
+            >1 / 3</span
+          >
+          <button
+            type="button"
+            id="btn-lightbox-prox"
+            class="btn btn-secondary"
+            style="padding: 6px 15px; cursor: pointer"
+          >
+            Próxima &#10095;
+          </button>
+        </div>
+
+        <!-- Miniaturas de navegação rápida -->
+        <div
+          id="lightbox-minis"
+          style="display: flex; justify-content: center; gap: 10px"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Script para Controlar Modais e Menu Superior -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("[data-abrir-modal]").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const modalId = link.getAttribute("data-abrir-modal");
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.add("ativo");
+          });
+        });
+
+        document.querySelectorAll("[data-fechar-modal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const modalId = btn.getAttribute("data-fechar-modal");
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.remove("ativo");
+          });
+        });
+
+        document.querySelectorAll(".modal-legal-overlay").forEach((overlay) => {
+          overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) {
+              overlay.classList.remove("ativo");
+            }
+          });
+        });
+      });
+    </script>
+
+    <!-- Scripts do Sistema -->
+    <script src="js/toast.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/video.js"></script>
+    <script src="js/redes.js"></script>
+    <script src="js/paineisesquerdo.js"></script>
+  </body>
+</html>
